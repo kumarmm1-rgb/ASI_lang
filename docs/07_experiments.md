@@ -26,18 +26,19 @@ point, MiniSat.
 | 100 | 0.970 | 0.535 | 0.230 | 349 |
 | 150 | 0.980 | 0.540 | 0.120 | 2,122 |
 | 200 | 0.990 | 0.505 | 0.035 | 18,413 |
-| 250 | 1.000 | 0.480 | — | 218,544 |
+| 250 | 1.000 | 0.480 | 0.040 | 218,544 |
 
 The transition sharpens with n and the curves cross near α ≈ 4.27,
 consistent with the cavity-method prediction ≈ 4.267 [MMZ06]. Median conflicts
-peak near the threshold and, at the threshold, grow by roughly a factor of 6
-to 12 per 50 added variables over this range. (The n = 250 run was stopped by
-hand after α = 4.27: each further point cost over ten CPU-minutes and would
-not have changed the picture. `results.json` was rebuilt from `run.log`.)
+peak in the window α ∈ [4.27, 4.40] (at 4.40 for n = 250, at 4.30 for
+n = 200), slightly on the unsatisfiable side, and at α = 4.27 grow by roughly a
+factor of 6 to 12 per 50 added variables over this range. (An attempt to stop
+the n = 250 run early killed only its shell wrapper; the run completed, and
+`results.json` holds all 70 points.)
 
 **Follow-up (RQ-14, `analyze.py`).** Interpolated density at which
 P(sat) = ½: 4.307 (n = 50), 4.303 (100), 4.283 (150), 4.271 (200), 4.263
-(250; that row stops at α = 4.27). The drift downward toward ≈ 4.27 is
+(250). The drift downward toward ≈ 4.27 is
 consistent with the predicted threshold, but each value has a two-standard-
 error range about ±0.04, so the trend is suggestive, not established.
 
@@ -72,7 +73,9 @@ for r = 1, 2, … until satisfiable (`encode.py`, `run_exact.py`).
 * All three encodings agree on all 222 classes (wall time 20 s, 63 s, 144 s).
 * 879 unsatisfiable instances (every r < C for every class, symmetry-broken
   encoding) were refuted and **all 879 proofs passed the independent checker**
-  (2,976,577 proof lemmas replayed; 2 min 45 s).
+  (2,976,577 proof lemmas replayed; 2 min 45 s). Re-run after the checker's
+  reader was hardened, with identical counts and a check that the 222 class
+  orbits cover all 65,536 functions: `certify_ordered.log`.
 * The table equals the one attributed to Knuth (TAOCP 4A §7.1.2), per the
   librarian's lookup of a secondary source [HSTD17]. We had recalled the
   function counts from memory before the run; the class counts were not
@@ -84,7 +87,11 @@ for r = 1, 2, … until satisfiable (`encode.py`, `run_exact.py`).
   n = 4 (`counting_bound.py`).
 
 Plain-encoding certification (one refutation at r = C − 1 per class, needing
-fewer side lemmas): **222 of 222 classes verified** — 218 refutations, 6,782,174 proof lemmas replayed by the independent checker (`certify_plain.log`). So every lower bound in the table is certified twice, by two different encodings.
+fewer side lemmas): **222 of 222 classes verified** — 218 refutations, 6,782,174 proof lemmas replayed by the independent checker (`certify_plain.log`). The two runs share the clause generator (the plain encoding is a subset of the
+symmetry-broken one), the solver and the checker, so they are a consistency
+check, not independent confirmations. Independent confirmation came from the
+session-1 adversarial review, whose SAT-free exhaustive search reproduced the
+table function by function.
 
 **Does not show.** Anything asymptotic. The result is a reproduction of a
 known table; its value is that the pipeline is validated and the data is
@@ -166,7 +173,7 @@ True densities: C ≥ 4: 0.954; C ≥ 5: 0.792; C ≥ 6: 0.423; C ≥ 7: 0.042.
   table over n = 4, not an explanation.
 
 **Follow-up E4b** (`mod3_sparsity.py`, `pairs_sparsity.py`). Does the one
-winner survive as n grows? **No.** Lemma L-005 proves that MOD 3 has
+winner survive as n grows, as a threshold property? **No.** Lemma L-005 proves that MOD 3 has
 σ ≥ (2^{n+1} − 8)/3 — above what a random function has except with probability
 exp(−Ω(2ⁿ)) — and linear circuits. The exact sparsity formula was checked for
 every input negation up to n = 10 and sampled up to n = 14; a second, simpler
@@ -222,7 +229,7 @@ symmetry-broken instance.
 
 | r | variables | clauses | median lemmas | max lemmas |
 |---|---|---|---|---|
-| 1 | 24 | 196 | 22 | 22 |
+| 1 | 24 | 196 | 20–22 | 22 |
 | 2 | 52 | 635 | 50–51 | 57 |
 | 3 | 85 | 1,481 | 169–179 | 245 |
 | 4 | 124 | 2,914 | 1,698–1,728 | 2,337 |
@@ -241,8 +248,10 @@ Two observations:
 **Reading.** Observation 2 is the small-scale face of a known theme in proof
 complexity — that weak proof systems cannot prove circuit lower bounds
 efficiently for *any* function (recalled from the literature on
-proof-complexity generators; not verified, not cited). It is also why this
-route to lower bounds by brute-force certification cannot scale.
+proof-complexity generators; not verified, not cited). If the growth rate
+persisted it would also make brute-force certification impractical well
+before interesting sizes; six data points of one solver's proofs cannot show
+that it does.
 
 **Does not show.** Lower bounds on proof size: these are sizes of proofs one
 solver happened to find, hence *upper* bounds on the shortest RUP refutation.
@@ -271,7 +280,12 @@ Distribution of C_mon: 0:4, 1:12, 2:32, 3:52, 4:16, 5:44, 6:4, 7:2. The two
 functions needing 7 gates are the thresholds "at least 2 of 4" and "at least 3
 of 4" (one NPN class).
 
-**Result, n = 5:** N5_STATUS
+**Result, n = 5: in progress** (`monotone5.py`, 208 permutation classes of
+non-constant monotone functions). Per class, C_mon is computed exactly, then
+one full-basis query is made at C_mon − 1 with a 120-second limit. A *gap*
+would be certified by a re-simulated circuit. "No gap" is reported only when
+that query returns UNSAT (solver answer, not RUP-certified), and "unknown" when
+it times out. Interim results are in `results_monotone_n5.json`.
 
 **Does not show.** Anything about asymptotic gaps, which are known to be
 exponential for some explicit monotone functions [Tardos88, R]. The question

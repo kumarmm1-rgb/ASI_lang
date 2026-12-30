@@ -20,6 +20,18 @@ only in the sparse regime of RQ-05.
 under this environment's network policy. Replaced by Coq 8.18 from the Ubuntu
 archive. To revisit: if the environment's allowed hosts change.
 
+**F-005. Line-oriented DIMACS reader in `rupcheck.cpp`.** Accepted a
+satisfiable CNF whose clause spanned two lines (a continuation line starting
+with `0` was read as the empty clause). Found by the session-1 review; did not
+affect any certificate in the repository (the encoder writes one clause per
+line). Replaced by a token-stream reader that checks the header's clause
+count. Lesson: a checker must parse its full input format or reject it.
+
+**F-006. PySAT's CaDiCaL binding as a time-limited solver.** `interrupt()` is
+unsupported for CaDiCaL, so the time budget in `monotone5.py` was silently not
+enforced. Replaced by the CaDiCaL executable with `-t`. Results obtained before
+the switch are valid (they are completed SAT/UNSAT answers), only unbounded.
+
 **F-004. Extrapolating invariant rankings from n = 4.** Methodological
 failure caught in-session: the n = 4 winner is the asymptotic loser. Rule
 adopted: no invariant is called promising without an attempt at an L-005-type

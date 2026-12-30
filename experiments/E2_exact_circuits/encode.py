@@ -26,7 +26,9 @@ instance at r = C(f) stays satisfiable; proofs in docs/lemmas.md, L-004):
 
 With `plain=True` none of these is added and all 8 normal ops are allowed; then
 "exactly r gates" is equivalent to "at most r gates" (pad with dummy gates),
-so a single UNSAT answer at r certifies C(f) > r with no side lemma.
+so a single UNSAT answer at r certifies C(f) > r using only L-003 (the
+hard-wired op(0,0) = 0) and the remark that a gate reading one node twice can
+be rewired (docs/lemmas.md, L-004 Corollary).
 """
 import itertools
 

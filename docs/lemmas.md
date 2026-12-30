@@ -13,7 +13,7 @@ experiments and later sessions build on.
 | L-002 | Counting bound on the number of functions with circuits of size ≤ s | below | Compared with exact counts at n = 4 (E2) |
 | L-003 | Normalization: a chain can be rewritten with operations fixing (0,0) ↦ 0 | below | **Machine-checked in Coq** (`formal/Ananta.v`) |
 | L-004 | Soundness of the symmetry breaking used in the SAT encoding | below | Three encodings agree on all 222 classes (E2) |
-| L-005 | MOD 3 has dense ANF under every negation, yet linear circuits; so "ANF sparsity" is useless as a large property | below | Formula checked for every shift, n ≤ 10 (E4b) |
+| L-005 | MOD 3 has dense ANF under every negation, yet linear circuits; so no large threshold property of ANF sparsity σ is useful beyond linear size (large n) | below | Formula checked for every shift, n ≤ 10 (E4b) |
 | L-007 | For constraint languages with constants: unranking ≡ counting always; ranking ≡ counting whenever deciding is easy. XOR systems: ranking in P; 2-SAT, Horn: ranking #P-hard | below | `rank_dichotomy.py`: 1620 CNFs + 600 XOR systems |
 | L-006 | Each of nine standard invariants attains its maximum on a function of complexity n − 1; one-sided thresholds on them certify nothing | below | Witnesses checked for even n ≤ 12 (`witnesses.py`) |
 
@@ -104,9 +104,14 @@ comes last in every topological order of the gates. Among all topological
 orders of K′, pick one whose sequence of pairs ((k_n, j_n), (k_{n+1}, j_{n+1}), …)
 is lexicographically least. Suppose it violated the ordering condition at
 position i: gate i+1 does not read gate i and (k_{i+1}, j_{i+1}) < (k_i, j_i).
-Swapping the two gates is again a topological order; neither gate's own pair
-changes (both pairs refer to nodes below i); positions before i are untouched;
-position i now holds the smaller pair. That is a lexicographically smaller
+Swapping the two gates is again a topological order. Relabel nodes i ↔ i+1.
+Neither swapped gate's own pair changes (both pairs refer to nodes below i).
+Positions before i are untouched, and position i of the relabelled sequence now
+holds the smaller pair, so the relabelled sequence is lexicographically smaller.
+(A later gate reading both i and i+1 has its pair re-sorted after relabelling,
+with its operation's arguments transposed. That preserves normality and
+non-degeneracy, and only affects positions after i, which do not matter for
+the comparison.) That is a lexicographically smaller
 sequence, contradiction. Reordering does not affect strictness, normality,
 non-degeneracy or usedness. ∎
 
@@ -203,7 +208,10 @@ they have 0. ∎
 3. The converse is not known: P = NP is not known to imply #SAT ∈ FP.
 4. Ranking and unranking are #P-hard even for formula classes whose
    satisfiability is in P, because #SAT is #P-complete already for monotone
-   2-CNF [Valiant79c, recalled — not re-read].
+   2-CNF [Valiant79c, recalled — not re-read]. For UNRANK use (b), which keeps
+   the formula. For RANK, (c) does not apply (ψ is not monotone 2-CNF);
+   instead note that 1ⁿ satisfies every monotone CNF and is lexicographically
+   last, so #SAT(φ) = RANK(φ, 1ⁿ). (Session-1 review caught the gap.)
 
 **Reading.** Finding *one* solution and *addressing the solution list by index*
 are different tasks. The second is at least as hard as counting. See
@@ -235,7 +243,8 @@ Let M_n(x) = 1 iff |x| ≡ 0 (mod 3), and N_r(d) = #{subsets of a d-set of size 
 
 **(ii) Bound.** σ(M_n) ≥ (2^{n+1} − 8)/3 for all n ≥ 1.
 
-**(iii) Upper bound on complexity.** C(M_n) ≤ 7n − 6 for n ≥ 2.
+**(iii) Upper bound on complexity.** C(M_n) ≤ 7n − 11 for n ≥ 2 (in
+particular C(M_n) = O(n)).
 
 **(iv) Rarity.** For uniformly random f and t ≥ 2^{n−1},
 Pr[σ(f) ≥ t] ≤ exp(−2(t − 2^{n−1})² / 2ⁿ).
@@ -245,8 +254,10 @@ Pr[σ(f) ≥ t] ≤ exp(−2(t − 2^{n−1})² / 2ⁿ).
   ε_n = exp(−2(2ⁿ/6 − 8/3)² / 2ⁿ) = 2^{−Ω(2ⁿ)}   (n ≥ 4),
 
 then M_n ∈ P_θ, so membership in P_θ certifies no circuit lower bound above
-7n − 6. In particular no threshold property of σ can be both *large* in the
-sense of Razborov–Rudich (density ≥ 2^{−O(n)}) and *useful* beyond linear size.
+7n − 11. In particular no threshold property of σ can be both *large* in the
+sense of Razborov–Rudich (density ≥ 2^{−cn} for a constant c) and *useful*
+beyond linear size, for all n ≥ n₀(c). The statement is weak or vacuous for
+small n: ε₄ = 1, ε₅ ≈ 0.64, ε₆ ≈ 0.14.
 This is unconditional: no cryptographic assumption is used.
 
 **Proof of (i).** Let S = supp(a), |S| = w, g(x) = M_n(x ⊕ a). The ANF
@@ -278,13 +289,18 @@ By (i), sp(M_n(x ⊕ a)) ≥ 2ⁿ − 1 − (2ⁿ + 2)/3. Negating the output to
 the constant term, changing sp by ±1. So σ(M_n) ≥ 2ⁿ − 2 − (2ⁿ + 2)/3 = (2^{n+1} − 8)/3. ∎
 
 **Proof of (iii).** Keep the running count of ones modulo 3 as two bits (h, l)
-encoding 2h + l ∈ {0,1,2}; after x_0 the state is (0, x_0), costing no gate.
-Absorbing an input x: l′ = ((h NOR l) ∧ x) ∨ (l ∧ ¬x) costs 4 gates and
-h′ = (l ∧ x) ∨ (h ∧ ¬x) costs 3 gates, each gate being a single binary
-operation. One final gate h NOR l outputs [count ≡ 0]. Total 7(n − 1) + 1.
-Correctness of the update: from state 0 an input 1 moves to 1; from 1 to 2;
-from 2 to 0; input 0 keeps the state; one checks the two formulas on the six
-reachable (state, x) pairs. ∎ (No attempt was made to optimize the constant;
+encoding 2h + l ∈ {0,1,2}. After x_0 the state is (0, x_0): h is the constant 0,
+which is not a node, so the first update is special. Absorbing x_1 from state
+(0, l): l′ = l ⊕ x_1 and h′ = l ∧ x_1, 2 gates. Absorbing each later input x
+from a general state: l′ = ((h NOR l) ∧ x) ∨ (l ∧ ¬x) costs 4 gates and
+h′ = (l ∧ x) ∨ (h ∧ ¬x) costs 3 gates, each gate a single binary operation.
+One final gate h NOR l outputs [count ≡ 0]. Total 2 + 7(n − 2) + 1 = 7n − 11.
+Correctness of the general update: from state 0 an input 1 moves to 1; from 1
+to 2; from 2 to 0; input 0 keeps the state; one checks the two formulas on the
+six reachable (state, x) pairs. The first update is the same table restricted
+to h = 0. ∎ (Session-1 review caught that an earlier version used h = 0 as if it
+were a node and that the check script hard-coded the gate count. Linear upper
+bounds for all symmetric functions are classical; the constant is not optimised.) (No attempt was made to optimize the constant;
 linear upper bounds for all symmetric functions are classical.)
 
 **Proof of (iv).** σ(f) ≤ sp(f). The map f ↦ ANF(f) is a bijection on
@@ -299,7 +315,8 @@ every θ ≥ 0 and certifies nothing. ∎
 
 **Check.** `experiments/E4_invariants/mod3_sparsity.py` verifies (i) for
 *every* a for n ≤ 10 and for one a of each weight for n ≤ 14, verifies (ii),
-and simulates the circuit of (iii) on all inputs for n ≤ 14.
+and builds the circuit of (iii) as an explicit gate list, counts its gates and
+simulates it on all inputs for n ≤ 14.
 
 **What L-005 does not show.** (1) It says nothing about thresholds
 θ > (2^{n+1} − 8)/3, which define extremely sparse properties; those are not
@@ -307,8 +324,10 @@ ruled out as useful (only as large). (2) It concerns one invariant. (3) It is a
 statement about *threshold* properties of σ, not about arbitrary properties
 definable from the ANF.
 
-**Lesson recorded.** The single best predictor at n = 4 is provably worthless
-asymptotically. Small-n rankings of invariants must never be extrapolated.
+**Lesson recorded.** The single best predictor at n = 4 cannot be turned into
+a large, useful *threshold* property for large n. That is all L-005 shows;
+other uses of σ are untouched. Small-n rankings of invariants must never be
+extrapolated.
 
 ---
 
@@ -449,8 +468,9 @@ direction, (2) and (3) against brute force on 540 random formulas each of
 random GF(2) systems (n ≤ 10) using elimination counts.
 
 **Reading.** The Piṅgala question (§5.1 of `05_…md`) now has a sharp answer
-for tractable languages: direct indexing of a constrained solution list is
-possible exactly when the constraints are *linear over GF(2)* — essentially
+for tractable languages with constants: direct indexing of a constrained
+solution list is possible exactly when the constraints are *linear over GF(2)*
+(the "only if" assuming FP ≠ #P and the recalled dichotomy) — essentially
 when the solution space is again a product-like object (an affine subspace),
 as the unconstrained {L, G}ⁿ is. Being able to find solutions quickly (2-SAT,
 Horn) is not enough.

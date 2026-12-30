@@ -18,13 +18,13 @@ import itertools
 import json
 import os
 import sys
-import threading
+import subprocess
+import tempfile
 import time
 from multiprocessing import Pool
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lib"))
 from encode import Encoding, simulate  # noqa: E402
-from pysat.solvers import Solver  # noqa: E402
 
 N = 5
 MONO = [(0, 0, 1), (1, 1, 1)]
@@ -72,17 +72,26 @@ def canon(f, maps):
 
 
 def solve(enc, budget):
-    """Return ('sat', model) / ('unsat', None) / ('unknown', None)."""
-    with Solver(name="cadical153", bootstrap_with=enc.clauses) as s:
-        timer = threading.Timer(budget, s.interrupt)
-        timer.start()
-        res = s.solve_limited(expect_interrupt=True)
-        timer.cancel()
-        if res is True:
-            return "sat", s.get_model()
-        if res is False:
-            return "unsat", None
-        return "unknown", None
+    """Return ('sat', model) / ('unsat', None) / ('unknown', None).
+
+    Uses the CaDiCaL executable with its own time limit (-t), because the
+    PySAT CaDiCaL binding cannot be interrupted.
+    """
+    with tempfile.NamedTemporaryFile("w", suffix=".cnf", delete=False) as fh:
+        fh.write(enc.dimacs())
+        path = fh.name
+    try:
+        res = subprocess.run(["cadical", "-q", "-t", str(int(budget)), path],
+                             stdout=subprocess.PIPE, text=True)
+    finally:
+        os.remove(path)
+    if res.returncode == 10:
+        model = [int(x) for line in res.stdout.splitlines() if line.startswith("v")
+                 for x in line[1:].split() if x != "0"]
+        return "sat", model
+    if res.returncode == 20:
+        return "unsat", None
+    return "unknown", None
 
 
 def essential(f, n):
@@ -129,6 +138,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", type=int, default=600)
     ap.add_argument("--procs", type=int, default=3)
+    ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
     BUDGET = args.budget
     full = (1 << (1 << N)) - 1
@@ -136,12 +146,18 @@ def main():
     maps = perm_maps(N)
     reps = sorted({canon(f, maps) for f in mono})
     print("non-constant monotone functions: %d; classes under permutation: %d" % (len(mono), len(reps)), flush=True)
+    out_path = os.path.join(HERE, "results_monotone_n5.json")
     results = []
+    if args.resume and os.path.exists(out_path):
+        results = [r for r in json.load(open(out_path)) if r.get("Cmon") is not None]
+        done = {r["f"] for r in results}
+        reps = [f for f in reps if f not in done]
+        print("resuming: %d classes already done, %d to go" % (len(done), len(reps)), flush=True)
     with Pool(args.procs) as pool:
         for res in pool.imap_unordered(work, reps):
             results.append(res)
             print("0x%08x  Cmon=%s  %s  (%ss)" % (res["f"], res.get("Cmon"), res["status"], res.get("seconds")), flush=True)
-            json.dump(results, open(os.path.join(HERE, "results_monotone_n5.json"), "w"))
+            json.dump(results, open(out_path, "w"))
     from collections import Counter
     print("Cmon distribution over classes:", sorted(Counter(r.get("Cmon") for r in results).items(), key=str))
     print("status counts:", Counter(r["status"].split(" (")[0].split(":")[0] for r in results))

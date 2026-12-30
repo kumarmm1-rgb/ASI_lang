@@ -1,7 +1,7 @@
 # Known counterexamples
 
 **X-001.** Object: M_n(x) = [|x| ≡ 0 mod 3]. Kills: H-003 for all large
-thresholds — σ(M_n) ≥ (2^(n+1) − 8)/3 while C(M_n) ≤ 7n − 6. Proof: L-005.
+thresholds — σ(M_n) ≥ (2^(n+1) − 8)/3 while C(M_n) ≤ 7n − 11. Proof: L-005.
 Check: `experiments/E4_invariants/mod3_sparsity.py`.
 
 **X-002.** Object: Tseitin parity formulas on connected 3-regular graphs with
