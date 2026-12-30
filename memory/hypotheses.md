@@ -36,8 +36,10 @@ Counterexamples: X-001 (MOD 3). L-005: false for every θ_n ≤ (2^(n+1) − 8)/
   hence for every threshold whose property has density above exp(−Ω(2^n)).
 Status: Disproved for all large thresholds (L-005). Open only for
   θ_n > (2^(n+1) − 8)/3, where the property is doubly-exponentially sparse.
-Next action: RQ-05 — compute max σ(f) for n ≤ 5; decide whether the residual
-  range is worth anything.
+Further evidence against even the residual range: at n = 4 the maximum σ = 10
+  is attained by one NPN class with C = 6 < 7 = max C (`E4/sigma_max.py`).
+Next action: RQ-05 at n = 5 (needs a faster σ computation over NPN classes);
+  low priority.
 ```
 
 ```

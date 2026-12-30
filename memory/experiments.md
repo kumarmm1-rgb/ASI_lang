@@ -14,6 +14,8 @@ registry: what was run, how, and where the outputs are.
 | E3 | Resolution-hard families vs polynomial methods | `python3 proof_hardness.py --out results.json` | 20261230 | ~10 min | `run.log`, `results.json` | Complete |
 | E4 | Invariants vs exact complexity | `python3 invariants.py ../E2_exact_circuits/results_n4_ordered.json` | — | 17 s | `run.log`, `results.json` | Complete |
 | E4b | MOD 3 and paired-XOR sparsity checks | `python3 mod3_sparsity.py 14`; `python3 pairs_sparsity.py` | — | < 1 min | `mod3_run.log`, `pairs_run.log` | Complete |
+| E4c | Maximum of σ for n ≤ 4 (RQ-05) | `python3 sigma_max.py` (E4 dir) | — | seconds | `sigma_max.log` | Complete |
+| E5b | Ranking within constraint languages (L-007) | `python3 rank_dichotomy.py` (E5 dir) | 20261230, 7 | 10 s | `dichotomy_run.log` | Complete |
 | E5 | Ranking / unranking reductions | `python3 rank_unrank.py` | 20261230 | 3 s | `run.log` | Complete |
 
 ## Budget notes
