@@ -60,9 +60,12 @@ space is a *product*: the number of completions of any prefix is known in
 closed form (2^{remaining}). Ranking and unranking reduce exactly to knowing
 "how many solutions extend this prefix". Constraints destroy the closed form;
 recovering it *is* the counting problem. Efficient indexing is a property of
-spaces with computable prefix counts, and the question "which constraint
-languages have polynomial-time prefix counting?" is a precise research
-question (RQ-12).
+spaces with computable prefix counts. Lemma L-007 sharpens this: among
+constraint languages whose solutions can be *found* in polynomial time, the
+solution list can be *indexed* in polynomial time exactly when the
+constraints are XOR equations (conditional on a recalled counting
+dichotomy) — i.e. when the solution set is again a structured space, an
+affine subspace, as Piṅgala's {L, G}ⁿ is.
 
 ## 5.2 Mātrā-metres: Virahāṅka, Gopāla, Hemacandra (c. 7th–12th century)
 
@@ -213,8 +216,8 @@ terms; an early culture of written justification.
 
 ## 5.11 Verdict on the branch after session 1
 
-One concrete, proved result came out of it (L-001 via §5.1), and one precise
-open question (RQ-12). Everything else was assessed as either already absorbed
+Two proved results came out of it (L-001 and L-007, via §5.1), and one precise
+open question (RQ-12′). Everything else was assessed as either already absorbed
 into standard theory or not relevant, and is logged so it is not re-examined
 without a new idea. The branch's value so far is as a generator of *framings*
 — index versus search, product structure versus constraint — not of

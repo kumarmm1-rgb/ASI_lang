@@ -50,7 +50,9 @@ Evidence: none.
 Counterexamples: none (it is not refuted).
 Status: Reduced — equivalent to #SAT ∈ FP (L-001); implies P = NP and PH = P;
   not known to follow from P = NP.
-Next action: RQ-12 — the dichotomy question for restricted constraint languages.
+Refinement (L-007): for constraint languages with constants and easy
+  decision, ranking is in FP exactly for affine (XOR) constraints.
+Next action: RQ-12′ — languages with NP-complete decision.
 ```
 
 ```

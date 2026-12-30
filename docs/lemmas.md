@@ -2,8 +2,8 @@
 
 Every statement here has a complete proof in this file. None of them is new
 mathematics of any significance: L-001 to L-004 are textbook-level or folklore,
-L-005 is elementary and very likely folklore too, and L-006 only assembles
-standard facts. **None of them bears
+L-005 is elementary and very likely folklore too, and L-006 and L-007 only
+assemble standard facts. **None of them bears
 directly on whether P = NP.** They are the checked foundation that the
 experiments and later sessions build on.
 
@@ -14,6 +14,7 @@ experiments and later sessions build on.
 | L-003 | Normalization: a chain can be rewritten with operations fixing (0,0) ↦ 0 | below | **Machine-checked in Coq** (`formal/Ananta.v`) |
 | L-004 | Soundness of the symmetry breaking used in the SAT encoding | below | Three encodings agree on all 222 classes (E2) |
 | L-005 | MOD 3 has dense ANF under every negation, yet linear circuits; so "ANF sparsity" is useless as a large property | below | Formula checked for every shift, n ≤ 10 (E4b) |
+| L-007 | For constraint languages with constants: unranking ≡ counting always; ranking ≡ counting whenever deciding is easy. XOR systems: ranking in P; 2-SAT, Horn: ranking #P-hard | below | `rank_dichotomy.py`: 1620 CNFs + 600 XOR systems |
 | L-006 | Each of nine standard invariants attains its maximum on a function of complexity n − 1; one-sided thresholds on them certify nothing | below | Witnesses checked for even n ≤ 12 (`witnesses.py`) |
 
 Notation. A function is f : {0,1}ⁿ → {0,1}. |x| is Hamming weight. ⊕ is XOR.
@@ -390,3 +391,68 @@ lemma is bookkeeping, recorded so the invariants are not tried again.
 
 **Review status.** L-006 was added after the session's adversarial review
 pass started and has not been through it.
+
+---
+
+## L-007 (ranking and unranking inside a constraint language) — answers RQ-12 in part
+
+**Setting.** Γ is a finite set of relations over {0,1} that **contains the
+unary relations {0} and {1}** ("with constants"). A Γ-formula is a conjunction
+of relations from Γ applied to variables x_1,…,x_n. CSP(Γ) is deciding
+satisfiability, #CSP(Γ) counting solutions, and RANK(Γ), UNRANK(Γ) are as in
+L-001 (lexicographic order, x_1 most significant). Restricting a prefix
+x_1…x_i = p is expressed *inside* Γ by adding the unary constraints x_j = p_j.
+
+**Theorem.** Under polynomial-time Turing reductions:
+
+ (1) UNRANK(Γ) ≡ #CSP(Γ);
+ (2) RANK(Γ) ≤ #CSP(Γ);
+ (3) if CSP(Γ) ∈ P then #CSP(Γ) ≤ RANK(Γ), so all three are equivalent.
+
+**Proof.** The proofs of L-001(a), (b), (d) used CNF structure only through
+"restrict a prefix", and here a restriction is again a Γ-formula: (a) gives
+UNRANK ≤ #CSP, (b) gives #CSP ≤ UNRANK (binary search queries the same
+formula), and (d) gives (2). For (3): if φ is unsatisfiable (one decision
+call) the count is 0. Otherwise build the lexicographically largest solution
+a* by self-reduction — set x_i = 1 if φ with the current prefix and x_i = 1 is
+satisfiable, else x_i = 0 — using n decision calls on Γ-formulas. Every
+solution precedes or equals a*, so #CSP(φ) = RANK(φ, a*). ∎
+
+(L-001(c) is not used: its formula ψ leaves Γ. That is why (3) needs a
+decision procedure.)
+
+**Corollary (conditional).** Assume the counting dichotomy for Boolean
+constraint languages — #CSP(Γ) ∈ FP if every relation of Γ is affine (the
+solution set of a GF(2) linear system), and #P-complete otherwise
+(Creignou–Hermann 1996; **recalled, not in the bibliography, not verified**).
+Assume also FP ≠ #P. Then, for Γ with constants and CSP(Γ) ∈ P:
+
+* **RANK(Γ) and UNRANK(Γ) are in FP iff every relation in Γ is affine.**
+* For XOR-SAT, ranking and unranking are polynomial: a prefix count is 0 or
+  2^{n − rank}, computed by Gaussian elimination. This direction is
+  unconditional.
+* For 2-SAT (bijunctive) and Horn-SAT, where a solution can be *found* in
+  polynomial time, ranking and unranking are #P-hard. (For 2-SAT this needs
+  only Valiant's theorem that #monotone-2-SAT is #P-complete [Valiant79c, R];
+  monotone 2-clauses with constants are bijunctive.)
+
+**Status of RQ-12 after L-007.** Settled (conditionally) for every Γ whose
+decision problem is in P. With constants, Schaefer's theorem [Schaefer78, V]
+says the remaining Γ have NP-complete CSP(Γ) (recalled). For those, (1) and (2)
+still hold, but whether #CSP(Γ) ≤ RANK(Γ) is open here: the given solution
+in a RANK query could in principle make ranking easier than counting. Kept as
+RQ-12′.
+
+**Check.** `experiments/E5_rank_unrank/rank_dichotomy.py`: (1) in the unranking
+direction, (2) and (3) against brute force on 540 random formulas each of
+2-CNF, Horn-CNF and general CNF (n ≤ 9); and polynomial rank/unrank for 600
+random GF(2) systems (n ≤ 10) using elimination counts.
+
+**Reading.** The Piṅgala question (§5.1 of `05_…md`) now has a sharp answer
+for tractable languages: direct indexing of a constrained solution list is
+possible exactly when the constraints are *linear over GF(2)* — essentially
+when the solution space is again a product-like object (an affine subspace),
+as the unconstrained {L, G}ⁿ is. Being able to find solutions quickly (2-SAT,
+Horn) is not enough.
+
+**Review status.** Added after the adversarial review pass started; not reviewed.

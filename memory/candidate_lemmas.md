@@ -11,7 +11,7 @@ different witness since parity is Fourier-1-sparse.
 monomials under a negation pattern, hence σ ≥ 2^(n/2) − 1 with C = n − 1.
 (X-005; simple; write up and check.)
 
-**CL-003.** For a constraint language Γ closed under fixing variables to
+**CL-003 — RESOLVED as L-007 (for Γ with constants).** For a constraint language Γ closed under fixing variables to
 constants, lexicographic ranking of solutions of Γ-formulas is
 polynomial-time Turing equivalent to #CSP(Γ). (RQ-12; direction ⇐ is L-001(a)
 verbatim; direction ⇒ needs a replacement for the ψ construction, or use

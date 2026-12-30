@@ -1,0 +1,2 @@
+L-007 (1), (2), (3) agree with brute force on {'2cnf': 540, 'horn': 540, 'cnf': 540}
+Affine (XOR) systems: polynomial-time rank/unrank via Gaussian-elimination counts agrees with brute force on 600 systems (n <= 10).

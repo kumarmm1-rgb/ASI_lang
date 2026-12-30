@@ -27,8 +27,9 @@ nothing about running time.
 | L-004 | A minimum chain for a normal non-trivial f can be taken strict, normal, non-degenerate, used and ordered; correctness conditions of both SAT encodings | three encodings agree on all 222 classes |
 | L-005 | σ(MOD3_n) ≥ (2^(n+1) − 8)/3; C(MOD3_n) ≤ 7n − 6; hence no large σ-threshold property is useful beyond linear | E4b: all shifts n ≤ 10, sampled n ≤ 14 |
 | L-006 | For even n, each of the nine other E4 invariants attains its maximum on PAR, AND or IP, all of complexity n − 1; one-sided thresholds certify nothing. Includes: n essential variables ⟹ C ≥ n − 1 | `witnesses.py`: even n ≤ 12; exhaustive at n = 4 |
+| L-007 | Constraint languages with constants: UNRANK ≡ #CSP; RANK ≤ #CSP; and #CSP ≤ RANK when CSP ∈ P. XOR systems: rank/unrank in FP (unconditional) | `rank_dichotomy.py` |
 
-L-006 was added late and has **not** had an adversarial review. The other
+L-006 and L-007 were added late and have **not** had an adversarial review. The other
 prose proofs one adversarial agent review (see
 `session_log.md`), not a proof assistant and not a human expert.
 

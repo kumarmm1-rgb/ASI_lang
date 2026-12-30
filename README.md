@@ -14,7 +14,7 @@ What the repository does contain after session 1 (2026-12-30):
 * a roadmap written from first principles, with every citation carrying a
   verification status;
 * five reproducible experiments with logs;
-* six lemmas with complete proofs — all elementary, none claimed as new;
+* seven lemmas with complete proofs — all elementary, none claimed as new;
 * a small Coq development (no axioms) and an independent proof checker;
 * a persistent research memory, including a self-evaluation that lists the
   weaknesses plainly.
@@ -27,6 +27,7 @@ Read `docs/11_self_evaluation.md` before trusting anything else.
 |---|---|---|
 | Exact minimum circuit size of all 65,536 Boolean functions of 4 variables (10, 60, 456, 2474, 10624, 24184, 25008, 2720 functions of size 0…7), reproducing the published table; all 879 lower-bound refutations independently proof-checked | Certified computation | E2, `memory/verified_facts.md` CC-01 |
 | Ranking / unranking of satisfying assignments is equivalent to #SAT | Proved (textbook level) | L-001, E5 |
+| Within constraint languages whose solutions are easy to find, the solution list can be indexed efficiently iff the constraints are XOR equations (2-SAT, Horn: #P-hard) | Proved, one direction conditional on a recalled dichotomy | L-007 |
 | Chain normalization lemma used by the SAT encoding | Machine-checked (Coq) | L-003, `formal/Ananta.v` |
 | Resolution soundness; a refutation checker's soundness; exhaustive-search SAT correctness | Machine-checked (Coq) | `formal/Ananta.v` |
 | At n = 4, nine standard invariants certify nothing beyond the trivial bound; ANF sparsity (minimised over negations) is the only predictive one | Observed | E4 |
@@ -50,7 +51,7 @@ docs/
   09_bibliography.md                 ~110 references with verification status
   10_plan_30_days.md                 day-by-day plan
   11_self_evaluation.md              weaknesses of the plan and of this session
-  lemmas.md                          L-001 … L-006 with full proofs
+  lemmas.md                          L-001 … L-007 with full proofs
 memory/                              persistent research memory (start at memory/README.md)
 experiments/                         code, logs, results (E1–E5), shared lib, RUP checker
 formal/Ananta.v                      Coq 8.18 development
