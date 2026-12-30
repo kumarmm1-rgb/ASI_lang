@@ -1,6 +1,6 @@
 # 7. Computational experiments — designs and results
 
-The five planned experiments (E1–E5) and two follow-ups (E6, E7) were run in session 1 (2026-12-30). Each entry states what the
+The five planned experiments (E1–E5) and three follow-ups (E6–E8) were run in session 1 (2026-12-30). Each entry states what the
 experiment **does not** show. Raw logs are next to the code. Seeds are fixed
 in the scripts (20261230).
 
@@ -293,6 +293,49 @@ is only where the first gap appears.
 
 ---
 
+## E8 — Formula size versus circuit size at n = 4 (follow-up, RQ-18)
+
+**Question.** A *formula* is a chain in which every gate is read by at most one
+later gate (inputs may be read many times). Let L(f) be the minimum number of
+binary gates in a formula for f over the full basis B₂ (leaf count L(f) + 1).
+How does L compare with C over all 4-variable functions?
+
+**Method.** `experiments/E2_exact_circuits/formula_size.py`; the encoder gained
+a `formula` option adding "at most one reader" clauses per gate. Search starts
+at r = C(f) (a formula is a circuit, so L ≥ C, and C is certified by E2).
+Every UNSAT answer at r ≥ C is RUP-certified (144,740 lemmas replayed);
+every witness is re-simulated and its fan-out re-checked.
+
+*Why the symmetry breaking stays sound for formulas.* Take a minimum formula.
+L-003 normalization keeps the wiring, so fan-out is unchanged. The deletion
+arguments of L-004 Claim A replace reads of a deleted gate g (computing u(a))
+by reads of a. Since a was read only by g, a's fan-out does not grow, and the
+result is a smaller formula. So a minimum formula is strict, non-degenerate and
+used. Reordering gates (Claim B) does not change who reads whom.
+
+**Result.**
+
+| L(f) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| functions | 10 | 60 | 456 | 2,474 | 10,624 | 24,184 | 24,640 | 3,088 |
+
+* L(f) = C(f) for 65,168 of the 65,536 functions. The other **368 functions
+  (4 NPN classes, all with C = 6) have L = 7**: one extra gate. No function
+  needs more than 7.
+* One of the four classes is the symmetric function "exactly two of four
+  inputs are 1" (truth table 0x1668), with C = 6 and L = 7.
+
+**Reading.** At n = 4, fan-out buys at most one gate. The asymptotic gap between
+formulas and circuits is not established for explicit functions either: the
+best explicit formula lower bounds are near-cubic (recalled, not in the
+bibliography), and circuits are only known to need about 3n. So n = 4 says
+nothing about it.
+
+**Does not show.** Anything asymptotic; no comparison with Knuth's published
+formula-length table was made (not consulted).
+
+---
+
 ## Formal verification (not one of the five, run alongside)
 
 `formal/Ananta.v` compiles under Coq 8.18 and `Print Assumptions` reports
@@ -310,6 +353,8 @@ python3 run_exact.py 4 --out results_n4_ordered.json     # ~20 s on 4 cores
 python3 certify.py results_n4_ordered.json               # ~3 min
 python3 counting_bound.py
 python3 proof_sizes.py results_n4_ordered.json           # ~40 s
+python3 formula_size.py results_n4_ordered.json          # ~20 s
+python3 monotone.py results_n4_ordered.json              # ~10 s
 cd ../E4_invariants && python3 invariants.py ../E2_exact_circuits/results_n4_ordered.json
 python3 mod3_sparsity.py 14 && python3 pairs_sparsity.py && python3 witnesses.py 12
 cd ../E5_rank_unrank && python3 rank_unrank.py

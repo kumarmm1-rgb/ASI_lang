@@ -24,7 +24,7 @@ none of these is close. Status as of session 1.
 | RQ-03 | Is there an NPN-invariant measure μ, computable in poly(2ⁿ) time and given by a fixed formula (not a table), with μ(f) ≤ C(f) for all 4- and 5-variable f and equality for more than half? | Such a μ, or evidence from systematic search that small formulas fail | Open. The joint 10-invariant vector is tight on 85% at n = 4 but is effectively a lookup table (182 fibres vs 222 classes) |
 | RQ-05 | What is max_f σ(f) as a function of n, and can any threshold above (2^{n+1} − 8)/3 certify a superlinear bound? | Exact values for n ≤ 5; a theorem or counterexample for the general question | Small data (`E4/sigma_max.py`): max σ = 2, 4, 10 for n = 2, 3, 4. At n = 4 the unique maximising NPN class has C = 6, not the maximum 7. General question open |
 | RQ-06 | What is the largest lower bound provable by gate elimination with a given family of measures? | Statement and proof of a limit theorem, checked against the literature on limits of gate elimination | Open; literature not yet read |
-| RQ-18 | What is the distribution of L(f) − C(f) (formula size minus circuit size) over 4-variable functions? | Exact table | Open; needs a formula-size computation |
+| RQ-18 | What is the distribution of L(f) − C(f) (formula size minus circuit size) over 4-variable functions? | Exact table | **Answered (E8)**: L = C for 65,168 functions; L = C + 1 for 368 (4 NPN classes, all C = 6, including "exactly 2 of 4"). Certified |
 | RQ-24 | What is the exact minimum size of a depth-2 and depth-3 unbounded-fan-in circuit for parity on n ≤ 6 variables, and how does it compare with the switching-lemma bound? | Certified values | Open |
 
 ## Tier 3 — algorithms-to-lower-bounds and meta-complexity
