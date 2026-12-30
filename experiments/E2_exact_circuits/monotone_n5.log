@@ -175,3 +175,11 @@ resuming: 27 final, 101 old-format to upgrade, 80 new
 0xfefefeee  Cmon=4  no gap (Cmon = trivial bound)  (0.0s)
 0xfefefefe  Cmon=2  no gap (Cmon = trivial bound)  (0.0s)
 0xfefefee8  Cmon=8  no gap (B2 UNSAT for every r in [4, 7], solver only)  (51.8s)
+0xfffefeea  Cmon=8  no gap (B2 UNSAT for every r in [4, 7], solver only)  (52.8s)
+0xfffefeee  Cmon=6  no gap (B2 UNSAT for every r in [4, 5], solver only)  (0.3s)
+0xfffefefe  Cmon=4  no gap (Cmon = trivial bound)  (0.0s)
+0xfffefffe  Cmon=3  no gap (Cmon = trivial bound)  (0.0s)
+0xfffffffe  Cmon=4  no gap (Cmon = trivial bound)  (0.0s)
+0xfffefee8  Cmon=None  timeout in monotone search at r=9  (Nones)
+Cmon distribution over classes: [(0, 1), (1, 2), (2, 4), (3, 10), (4, 26), (5, 16), (6, 45), (7, 32), (8, 51), (9, 14), (None, 7)]
+status counts: Counter({'no gap': 157, 'unknown': 43, 'timeout in monotone search at r=9': 7, 'trivial': 1})

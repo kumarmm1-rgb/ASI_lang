@@ -287,9 +287,29 @@ Distribution of C_mon: 0:4, 1:12, 2:32, 3:52, 4:16, 5:44, 6:4, 7:2. The two
 functions needing 7 gates are the thresholds "at least 2 of 4" and "at least 3
 of 4" (one NPN class).
 
-**Result, n = 5: in progress** (`monotone5.py`, 208 permutation classes of
-non-constant monotone functions). Per class, C_mon is computed exactly; then
-the symmetry-broken full-basis encoding is queried at *every* r from the
+**Result, n = 5** (`monotone5.py`, 208 permutation classes = 7,579 non-constant
+monotone functions; `results_monotone_n5.json`, `monotone_n5.log`).
+
+| | classes | functions |
+|---|---|---|
+| gap found (B₂ strictly smaller) | **0** | **0** |
+| no gap shown | 158 | 6,006 |
+| gap undecided (a B₂ query timed out; C_mon = 8 or 9) | 43 | 1,490 |
+| C_mon undecided (monotone search refuted r ≤ 8, so C_mon ≥ 9) | 7 | 83 |
+
+C_mon over all 7,579 functions: 0:5, 1:20, 2:80, 3:260, 4:542, 5:820, 6:1860,
+7:1664, 8: ≥ 755 (exact for 1,835 functions), 9: ≥ 410, ≥ 9 unresolved: 83.
+For C_mon ≤ 7 this distribution, and the total 2,328 with C_mon ≥ 8, agree
+exactly with the second reviewer's independent exhaustive search.
+
+**Status of RQ-17 at n = 5.** No monotone 5-variable function is known to
+benefit from non-monotone gates. Shown here for 6,006 of 7,579 functions
+(solver answers, not RUP-certified), and by the reviewer's exhaustive search
+for all functions with C_mon ≤ 7. Open for the 1,573 functions with C_mon ≥ 8
+where a query timed out.
+
+Method details: Per class, C_mon is computed exactly
+(120-second limit per query); then the symmetry-broken full-basis encoding is queried at *every* r from the
 trivial bound (essential variables − 1) up to C_mon − 1, with a 120-second limit
 per query. A *gap* would be certified by a re-simulated circuit. "No gap" is
 reported only when every one of those queries returns UNSAT (solver answers,

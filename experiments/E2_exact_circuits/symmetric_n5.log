@@ -2,3 +2,4 @@ PARITY5 (sanity: C = 4)            exact: C = 4 (matches the bound of L-006(a); 
   MOD3_5 = [|x| = 0 mod 3]: r = 4 refuted and certified (0 s so far)
   MOD3_5 = [|x| = 0 mod 3]: r = 5 refuted and certified (0 s so far)
   MOD3_5 = [|x| = 0 mod 3]: r = 6 refuted and certified (7 s so far)
+  MOD3_5 = [|x| = 0 mod 3]: r = 7 refuted and certified (320 s so far)
