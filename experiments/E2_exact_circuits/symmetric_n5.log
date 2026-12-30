@@ -1,4 +1,4 @@
-PARITY5 (sanity: C = 4)            exact: C = 4 (UNSAT at every r < 4 RUP-certified)   [0 s, 0 lemmas]
+PARITY5 (sanity: C = 4)            exact: C = 4 (matches the bound of L-006(a); no refutation needed)   [0 s, 0 lemmas]
   MOD3_5 = [|x| = 0 mod 3]: r = 4 refuted and certified (0 s so far)
-  MOD3_5 = [|x| = 0 mod 3]: r = 5 refuted and certified (1 s so far)
-  MOD3_5 = [|x| = 0 mod 3]: r = 6 refuted and certified (19 s so far)
+  MOD3_5 = [|x| = 0 mod 3]: r = 5 refuted and certified (0 s so far)
+  MOD3_5 = [|x| = 0 mod 3]: r = 6 refuted and certified (7 s so far)

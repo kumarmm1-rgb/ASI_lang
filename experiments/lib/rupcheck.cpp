@@ -15,9 +15,12 @@
 // declared unsatisfiable only when unit propagation on (formula + accepted
 // lemmas) with no assumptions yields a conflict.
 //
-// Deletion lines ("d ...") are ignored.  That is sound for RUP checking,
-// because keeping extra implied clauses can never make a non-implied lemma
-// pass.  RAT lemmas are NOT supported: a lemma that is not RUP is rejected.
+// Deletion lines ("d ...") remove one stored copy of the clause (so later
+// checks use fewer clauses; sound, because every clause kept is implied).
+// Top-level literals already derived are never retracted; they remain
+// implied.  With --ignore-deletions all deletions are skipped (also sound,
+// but slow on large proofs).  RAT lemmas are NOT supported: a lemma that is
+// not RUP is rejected.
 //
 // This checker shares no code with the SAT solver whose output it checks.
 #include <algorithm>
@@ -25,12 +28,15 @@
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <sstream>
 #include <string>
 #include <vector>
 using namespace std;
 
 static vector<vector<int>> clauses;
+static vector<char> deleted;          // lazily removed from watch lists
+static map<vector<int>, vector<int>> index_of;  // sorted literals -> live clause ids
 static vector<vector<int>> watches;
 static vector<signed char> val;
 static vector<int> trail;
@@ -61,6 +67,7 @@ static bool propagate() {
     size_t i = 0, j = 0;
     for (; i < ws.size(); ++i) {
       int ci = ws[i];
+      if (deleted[ci]) continue;      // drop the watch (clause is gone)
       vector<int>& c = clauses[ci];
       if (c[0] == fl) swap(c[0], c[1]);
       if (value(c[0]) == 1) { ws[j++] = ci; continue; }
@@ -92,6 +99,7 @@ static void add_clause(vector<int> c) {
   if (top_conflict) return;
   sort(c.begin(), c.end());
   c.erase(unique(c.begin(), c.end()), c.end());
+  const vector<int> key = c;
   for (int l : c) ensure_var(abs(l));
   for (size_t i = 0; i + 1 < c.size(); ++i)
     for (size_t k = i + 1; k < c.size(); ++k)
@@ -111,6 +119,22 @@ static void add_clause(vector<int> c) {
   watches[code(c[0])].push_back(ci);
   watches[code(c[1])].push_back(ci);
   clauses.push_back(c);
+  deleted.push_back(0);
+  index_of[key].push_back(ci);
+}
+
+// Delete one stored copy of a clause.  Sound: the stored set only shrinks,
+// and every remaining clause and every top-level literal on the trail is
+// still implied by the input formula.  Top-level literals are never retracted
+// (they were derived when their reasons were present, so they stay implied).
+// Deleting a clause that was never stored (e.g. satisfied at top level) is a no-op.
+static void delete_clause(vector<int> c) {
+  sort(c.begin(), c.end());
+  c.erase(unique(c.begin(), c.end()), c.end());
+  auto it = index_of.find(c);
+  if (it == index_of.end() || it->second.empty()) return;
+  deleted[it->second.back()] = 1;
+  it->second.pop_back();
 }
 
 // Is the lemma a RUP consequence of the current clause set?
@@ -179,8 +203,10 @@ static bool read_cnf(const char* path, long& nclauses) {
 }
 
 int main(int argc, char** argv) {
-  if (argc != 3) {
-    fprintf(stderr, "usage: rupcheck formula.cnf proof.drat\n");
+  bool no_delete = false;
+  if (argc == 4 && string(argv[3]) == "--ignore-deletions") no_delete = true;
+  else if (argc != 3) {
+    fprintf(stderr, "usage: rupcheck formula.cnf proof.drat [--ignore-deletions]\n");
     return 2;
   }
   long ninput = 0;
@@ -191,9 +217,9 @@ int main(int argc, char** argv) {
   long nlemma = 0;
   while (getline(proof, line)) {
     if (line.empty() || line[0] == 'c') continue;
-    if (line[0] == 'd') continue;  // deletions ignored (sound for RUP)
-    // Each proof line must hold exactly one lemma terminated by 0.
-    istringstream is(line);
+    bool is_del = (line[0] == 'd');
+    // Each proof line must hold exactly one clause terminated by 0.
+    istringstream is(is_del ? line.substr(1) : line);
     vector<int> c;
     long l;
     bool terminated = false;
@@ -204,6 +230,7 @@ int main(int argc, char** argv) {
     }
     string rest;
     if (!terminated || (is >> rest)) { fprintf(stderr, "malformed proof line %ld\n", nlemma + 1); return 2; }
+    if (is_del) { if (!no_delete) delete_clause(c); continue; }
     ++nlemma;
     if (!rup(c)) {
       printf("FAILED: lemma %ld is not RUP\n", nlemma);

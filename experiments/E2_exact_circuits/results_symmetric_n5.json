@@ -2,7 +2,7 @@
  {
   "name": "PARITY5 (sanity: C = 4)",
   "f": 2523490710,
-  "status": "exact: C = 4 (UNSAT at every r < 4 RUP-certified)",
+  "status": "exact: C = 4 (matches the bound of L-006(a); no refutation needed)",
   "circuit": [
    [
     1,
