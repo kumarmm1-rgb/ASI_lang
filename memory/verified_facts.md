@@ -32,14 +32,17 @@ nothing about running time.
 L-001 to L-005 have been through one adversarial agent review (session 1),
 which found no mathematical error and three proof gaps, all repaired (L-001
 Corollary 4, L-004 Claim B swap step, L-005(iii) first step; L-005(v) now says
-"for large n"). L-006 and L-007 were added later and have **not** been
-reviewed. None has been checked by a proof assistant or a human expert.
+"for large n"). L-006 and L-007 went through a second adversarial review
+(session 1), which found the proofs correct and sharpened wording and
+hypotheses. None has been checked by a proof assistant or a human expert.
 
 ## Certified computations
 
 | ID | Statement | Certificate |
 |---|---|---|
 | CC-01 | The numbers of Boolean functions of 4 variables with B₂-circuit complexity 0,…,7 are 10, 60, 456, 2474, 10624, 24184, 25008, 2720; the numbers of NPN classes are 2, 2, 5, 20, 34, 75, 72, 12 | Upper bounds: 222 explicit circuits, re-simulated. Lower bounds: 879 UNSAT instances (symmetry-broken encoding, every r < C) with RUP proofs replayed by `rupcheck` (2,976,577 lemmas); and again with the plain encoding, 218 UNSAT instances at r = C − 1 (6,782,174 lemmas). Relies on L-003, L-004 and the correctness of `encode.py` and `rupcheck.cpp` |
+| CC-03 | Exact B₂ formula size (gates, fan-out 1) of all 4-variable functions: 10, 60, 456, 2474, 10624, 24184, 24640, 3088 functions of size 0…7; L = C except for 368 functions (4 NPN classes, C = 6, L = 7) | Witness formulas re-simulated with fan-out re-checked; lower bounds above C RUP-certified (144,740 lemmas); L ≥ C from CC-01. Relies on the formula soundness note in `docs/07` E8 (prose, unreviewed) |
+| CC-04 | Every non-constant monotone 4-variable function has equal AND/OR and B₂ circuit complexity | Monotone witnesses re-simulated; monotone lower bounds RUP-certified; B₂ values from CC-01. Reproduced independently by the session-1 reviewer |
 | CC-02 | Same table for 3 variables: 8, 30, 114, 80, 24 | Three encodings agree; not separately RUP-certified |
 
 **Independent reproduction of CC-01.** The session-1 adversarial reviewer

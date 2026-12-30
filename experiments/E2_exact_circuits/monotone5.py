@@ -6,8 +6,10 @@ full-B2 chain with Cmon(f) - 1 gates exists.
 
 * A "gap" (SAT at Cmon - 1 over B2) is certified by the decoded circuit,
   re-simulated: no solver trust needed.
-* "No gap" needs UNSAT at Cmon - 1 over B2; reported as such only when the
-  solver finishes within the time budget, and not RUP-certified here.
+* "No gap" needs UNSAT over B2 for EVERY r in [ess - 1, Cmon - 1] with the
+  symmetry-broken encoding (one UNSAT at Cmon - 1 is not enough: that
+  encoding is not monotone in r).  Reported only when every query finishes
+  within the time budget; not RUP-certified here.
 * Cmon itself: SAT witness re-simulated; the UNSAT steps below it are not
   RUP-certified in this script (they are at n = 4 in monotone.py).
 
@@ -99,12 +101,84 @@ def essential(f, n):
                if any(((f >> t) & 1) != ((f >> (t ^ (1 << j))) & 1) for t in range(1 << n)))
 
 
-def work(f):
+def b2_sweep(f, ess, lo, hi):
+    """Query the symmetry-broken B2 encoding at every r in [lo, hi], ascending.
+
+    Soundness: by L-004 Claim B the instance is SAT at r = C(f).  So if every
+    r in [ess - 1, Cmon - 1] is UNSAT, then C(f) is not below Cmon (it is at
+    least ess - 1 by L-006(a), applied to the essential variables).  A single
+    UNSAT at Cmon - 1 would NOT suffice: the symmetry-broken instance is not
+    monotone in r (session-1 second review).
+    Returns (status, r, circuit) with status in {'gap', 'all_unsat', 'unknown'}.
+    """
+    for r in range(lo, hi + 1):
+        enc = Encoding(N, r, f)
+        st, model = solve(enc, BUDGET)
+        if st == "sat":
+            gates = enc.decode(model)
+            assert simulate(N, gates) == f
+            return "gap", r, gates
+        if st == "unknown":
+            return "unknown", r, None
+    return "all_unsat", hi, None
+
+
+def finish(out, f, ess, cmon, lo):
+    """Fill in the gap status for a class whose Cmon is known."""
+    if cmon - 1 < ess - 1:
+        out.update(gap=False, status="no gap (Cmon = trivial bound)", format=2)
+        return out
+    st, r, gates = b2_sweep(f, ess, lo, cmon - 1)
+    if st == "gap":
+        out.update(gap=True, C=r, b2_circuit=gates,
+                   status="GAP: B2 circuit with %d < Cmon gates" % r)
+    elif st == "unknown":
+        out.update(gap=None, refuted_below=r,
+                   status="unknown (B2 query at r=%d timed out; r < %d refuted)" % (r, r))
+    else:
+        out.update(gap=False, status="no gap (B2 UNSAT for every r in [%d, %d], solver only)" % (ess - 1, cmon - 1))
+    out["format"] = 2
+    return out
+
+
+def work(task):
+    f, prior = task
     t0 = time.time()
     ess = essential(f, N)
+    if prior is not None:
+        # Old-format entry: Cmon known; old status tells what is known at Cmon - 1.
+        out = dict(prior)
+        cmon = out["Cmon"]
+        old = out["status"]
+        if cmon - 1 < ess - 1 or old.startswith("trivial") or old.startswith("GAP"):
+            out["seconds"] = round(time.time() - t0, 1)
+            return out
+        if old.startswith("no gap (B2 UNSAT at Cmon-1"):
+            # Cmon - 1 already UNSAT: sweep only [ess - 1, Cmon - 2].
+            if cmon - 2 >= ess - 1:
+                st, r, gates = b2_sweep(f, ess, ess - 1, cmon - 2)
+            else:
+                st, r, gates = "all_unsat", None, None
+            if st == "gap":
+                out.update(gap=True, C=r, b2_circuit=gates, status="GAP: B2 circuit with %d < Cmon gates" % r)
+            elif st == "unknown":
+                out.update(gap=None, status="unknown (B2 query at r=%d timed out; Cmon-1 UNSAT)" % r)
+            else:
+                out.update(gap=False, status="no gap (B2 UNSAT for every r in [%d, %d], solver only)" % (ess - 1, cmon - 1))
+        else:  # old 'unknown' at Cmon - 1: sweep below it, where a gap is still possible
+            st, r, gates = b2_sweep(f, ess, ess - 1, cmon - 2) if cmon - 2 >= ess - 1 else ("all_unsat", None, None)
+            if st == "gap":
+                out.update(gap=True, C=r, b2_circuit=gates, status="GAP: B2 circuit with %d < Cmon gates" % r)
+            elif st == "unknown":
+                out.update(gap=None, status="unknown (B2 query at r=%d timed out)" % r)
+            else:
+                out.update(gap=None, status="unknown (r < %d refuted; B2 query at Cmon-1 timed out)" % (cmon - 1))
+        out["format"] = 2
+        out["seconds"] = round((out.get("seconds") or 0) + time.time() - t0, 1)
+        return out
     if ess <= 1:
-        return {"f": f, "Cmon": 0, "C_upper": 0, "gap": False, "status": "trivial"}
-    r = ess - 1                       # L-006(a): nothing smaller is possible
+        return {"f": f, "Cmon": 0, "gap": False, "status": "trivial", "format": 2}
+    r = ess - 1                       # L-006(a) on the essential variables
     while True:
         st, model = solve(Encoding(N, r, f, basis=MONO), BUDGET)
         if st == "sat":
@@ -115,20 +189,8 @@ def work(f):
         if st == "unknown":
             return {"f": f, "Cmon": None, "status": "timeout in monotone search at r=%d" % r}
         r += 1
-    out = {"f": f, "Cmon": cmon, "mono_circuit": mono_circ}
-    if cmon - 1 < ess - 1:
-        out.update(gap=False, status="no gap (Cmon = trivial bound)")
-    else:
-        enc = Encoding(N, cmon - 1, f)
-        st, model = solve(enc, BUDGET)
-        if st == "sat":
-            gates = enc.decode(model)
-            assert simulate(N, gates) == f
-            out.update(gap=True, status="GAP: B2 circuit with Cmon-1 gates", b2_circuit=gates)
-        elif st == "unsat":
-            out.update(gap=False, status="no gap (B2 UNSAT at Cmon-1, solver only)")
-        else:
-            out.update(gap=None, status="unknown (B2 query at Cmon-1 timed out)")
+    out = {"f": f, "Cmon": cmon, "mono_circuit": mono_circ, "format": 2}
+    finish(out, f, ess, cmon, ess - 1)
     out["seconds"] = round(time.time() - t0, 1)
     return out
 
@@ -148,13 +210,19 @@ def main():
     print("non-constant monotone functions: %d; classes under permutation: %d" % (len(mono), len(reps)), flush=True)
     out_path = os.path.join(HERE, "results_monotone_n5.json")
     results = []
+    tasks = [(f, None) for f in reps]
     if args.resume and os.path.exists(out_path):
-        results = [r for r in json.load(open(out_path)) if r.get("Cmon") is not None]
-        done = {r["f"] for r in results}
-        reps = [f for f in reps if f not in done]
-        print("resuming: %d classes already done, %d to go" % (len(done), len(reps)), flush=True)
+        old = [r for r in json.load(open(out_path)) if r.get("Cmon") is not None]
+        final = [r for r in old if r.get("format") == 2 or r["status"].startswith(("trivial", "GAP"))
+                 or r["status"].startswith("no gap (Cmon = trivial")]
+        redo = [r for r in old if r not in final]
+        results = final
+        done = {r["f"] for r in old}
+        tasks = [(r["f"], r) for r in redo] + [(f, None) for f in reps if f not in done]
+        print("resuming: %d final, %d old-format to upgrade, %d new" %
+              (len(final), len(redo), len(tasks) - len(redo)), flush=True)
     with Pool(args.procs) as pool:
-        for res in pool.imap_unordered(work, reps):
+        for res in pool.imap_unordered(work, tasks):
             results.append(res)
             print("0x%08x  Cmon=%s  %s  (%ss)" % (res["f"], res.get("Cmon"), res["status"], res.get("seconds")), flush=True)
             json.dump(results, open(out_path, "w"))

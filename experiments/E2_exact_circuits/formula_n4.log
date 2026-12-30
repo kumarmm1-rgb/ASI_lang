@@ -1,0 +1,4 @@
+formula size L(f) over all 65536 functions: {0: 10, 1: 60, 2: 456, 3: 2474, 4: 10624, 5: 24184, 6: 24640, 7: 3088}
+L(f) - C(f) over all functions: {0: 65168, 1: 368}
+joint (C, L) -> #functions: {(0, 0): 10, (1, 1): 60, (2, 2): 456, (3, 3): 2474, (4, 4): 10624, (5, 5): 24184, (6, 6): 24640, (6, 7): 368, (7, 7): 2720}
+max L: 7  lower bounds RUP-certified, lemmas replayed: 144740

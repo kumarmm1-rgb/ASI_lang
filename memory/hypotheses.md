@@ -52,8 +52,10 @@ Evidence: none.
 Counterexamples: none (it is not refuted).
 Status: Reduced — equivalent to #SAT ∈ FP (L-001); implies P = NP and PH = P;
   not known to follow from P = NP.
-Refinement (L-007): for constraint languages with constants and easy
-  decision, ranking is in FP exactly for affine (XOR) constraints.
+Refinement (L-007): for Boolean constraint languages with constants,
+  unranking is in FP iff counting is; if also CSP(Γ) ∈ P, the same holds for
+  ranking. With FP ≠ #P and the (recalled) counting dichotomy, ranking is then
+  in FP exactly for affine (XOR) languages.
 Next action: RQ-12′ — languages with NP-complete decision.
 ```
 

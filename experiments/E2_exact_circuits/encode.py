@@ -34,10 +34,13 @@ import itertools
 
 
 class Encoding:
-    def __init__(self, n, r, f, plain=False, ordered=True, basis=None):
+    def __init__(self, n, r, f, plain=False, ordered=True, basis=None, formula=False):
         """basis: None for all of B2; otherwise a list of allowed op triples
         (op(0,1), op(1,0), op(1,1)), each with op(0,0) = 0, e.g. monotone
-        [(0,0,1), (1,1,1)] = {AND, OR}."""
+        [(0,0,1), (1,1,1)] = {AND, OR}.
+        formula: every gate is read by at most one later gate (fan-out 1), so
+        the chain is a formula; its size r is the number of binary gates,
+        i.e. leaf count minus 1.  (Inputs may still be read many times.)"""
         assert f & 1 == 0, "f must be normal: f(0,...,0) = 0"
         self.n, self.r, self.f = n, r, f
         self.rows = range(1, 1 << n)
@@ -85,8 +88,23 @@ class Encoding:
         for t in self.rows:
             add([self.x[out, t] if (f >> t) & 1 else -self.x[out, t]])
 
+        if formula:
+            for i in gates:
+                readers = []
+                for i2 in range(i + 1, n + r):
+                    for j, k in itertools.combinations(range(i2), 2):
+                        if i in (j, k):
+                            readers.append(self.sel[i2, j, k])
+                for p, q in itertools.combinations(readers, 2):
+                    add([-p, -q])
+
         if basis is not None:
             allowed = set(tuple(b) for b in basis)
+            # Gates read (node_j, node_k) with j < k, so a basis must be closed
+            # under swapping arguments, i.e. (o01, o10, o11) -> (o10, o01, o11);
+            # otherwise e.g. {a AND NOT b} could not express x1 AND NOT x0.
+            for o01, o10, o11 in allowed:
+                assert (o10, o01, o11) in allowed, "basis must be closed under argument swap"
             for i in gates:
                 for op in itertools.product((0, 1), repeat=3):
                     if op not in allowed:  # forbid this op pattern
