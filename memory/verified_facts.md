@@ -32,8 +32,9 @@ nothing about running time.
 L-001 to L-005 have been through one adversarial agent review (session 1),
 which found no mathematical error and three proof gaps, all repaired (L-001
 Corollary 4, L-004 Claim B swap step, L-005(iii) first step; L-005(v) now says
-"for large n"). L-006 and L-007 were added later and have **not** been
-reviewed. None has been checked by a proof assistant or a human expert.
+"for large n"). L-006 and L-007 went through a second adversarial review
+(session 1), which found the proofs correct and sharpened wording and
+hypotheses. None has been checked by a proof assistant or a human expert.
 
 ## Certified computations
 

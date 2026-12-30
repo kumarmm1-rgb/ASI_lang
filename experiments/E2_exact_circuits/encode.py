@@ -100,6 +100,11 @@ class Encoding:
 
         if basis is not None:
             allowed = set(tuple(b) for b in basis)
+            # Gates read (node_j, node_k) with j < k, so a basis must be closed
+            # under swapping arguments, i.e. (o01, o10, o11) -> (o10, o01, o11);
+            # otherwise e.g. {a AND NOT b} could not express x1 AND NOT x0.
+            for o01, o10, o11 in allowed:
+                assert (o10, o01, o11) in allowed, "basis must be closed under argument swap"
             for i in gates:
                 for op in itertools.product((0, 1), repeat=3):
                     if op not in allowed:  # forbid this op pattern

@@ -6,9 +6,9 @@ compare with C(f) over the full binary basis from E2.  Lower bounds for the
 monotone basis are certified with RUP proofs checked by lib/rupcheck.cpp.
 
 Soundness of using the symmetry-broken encoding with a restricted basis:
-docs/lemmas.md L-004 applies verbatim (its arguments never introduce new
-operations except by composing with the identity), see the note under E7 in
-docs/07_experiments.md.
+docs/lemmas.md L-004 carries over because deletions only compose with the
+identity and the reordering step only transposes arguments of AND/OR, which
+are symmetric; see the note under E7 in docs/07_experiments.md.
 
 Usage: python3 monotone.py ../E2_exact_circuits/results_n4_ordered.json
 """

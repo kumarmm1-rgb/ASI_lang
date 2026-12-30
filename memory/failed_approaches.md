@@ -32,6 +32,13 @@ unsupported for CaDiCaL, so the time budget in `monotone5.py` was silently not
 enforced. Replaced by the CaDiCaL executable with `-t`. Results obtained before
 the switch are valid (they are completed SAT/UNSAT answers), only unbounded.
 
+**F-007. Deciding "no gap" from one UNSAT at C_mon − 1 (E7, n = 5).** The
+symmetry-broken encoding is only guaranteed SAT at exactly r = C(f) (L-004);
+it is not monotone in r (XOR on 2 variables: SAT at 1, UNSAT at 2, SAT at 3).
+So one UNSAT at C_mon − 1 cannot exclude C ≤ C_mon − 2. Found by the second
+review before any wrong conclusion was drawn. Fix: refute every r from the
+trivial bound to C_mon − 1 (or use the plain encoding, which is monotone).
+
 **F-004. Extrapolating invariant rankings from n = 4.** Methodological
 failure caught in-session: the n = 4 winner is the asymptotic loser. Rule
 adopted: no invariant is called promising without an attempt at an L-005-type

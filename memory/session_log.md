@@ -65,3 +65,15 @@ analysis, σ maximum for n ≤ 4.
 
 **Blocked.** RQ-23 (2026 preprints): arxiv.org, eccc.weizmann.ac.il and
 people.csail.mit.edu are not reachable from this environment (D-2).
+
+**Second review outcome** (L-006, L-007, `basis=`, E6, E7, small scripts):
+* No reported number contradicted. Proofs of L-006 and L-007 correct.
+* Real flaw: the n = 5 gap test (F-007). Fixed before use; run resumed.
+* `basis=` unsound for bases not closed under argument swap; only the
+  symmetric AND/OR basis is used. The encoder now asserts closure.
+* Wording: L-006 heading ("trivial" misused), odd-n remarks, L-007 hypotheses
+  (unranking needs no decision assumption; hardness stated for finite
+  sublanguages), E6 "reading" over-reach removed, E1 uncertainty stated
+  correctly, RQ-17 vs E7 basis mismatch noted, stale `analysis.log` regenerated.
+* Reviewer evidence: no gap for any monotone 5-variable function with
+  C_mon ≤ 7 (exhaustive search, reviewer's code).

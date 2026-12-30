@@ -331,7 +331,7 @@ extrapolated.
 
 ---
 
-## L-006 (the nine other invariants: maxima are attained by trivial functions)
+## L-006 (the nine other invariants: maxima are attained by functions of complexity n − 1)
 
 Let n ≥ 2 be even and
 
@@ -344,6 +344,8 @@ Fourier L1 norm (Σ_a |W_f(a)|/2ⁿ); maximum sensitivity; total influence
 (average sensitivity); balance (min(|f|, 2ⁿ − |f|)); decision-tree depth.
 
 **(a) Trivial lower bound.** If f depends on all n variables then C(f) ≥ n − 1.
+More generally, a non-trivial f with m essential variables has C(f) ≥ m − 1
+(same proof, counting only the inputs that are read).
 
 **(b)** C(PAR_n) = C(AND_n) = C(IP_n) = n − 1.
 
@@ -359,9 +361,12 @@ sparsity (2ⁿ) and Fourier L1 norm (2^{n/2}).
 {f : μ(f) ≥ θ} is non-empty it contains a function of complexity n − 1, and if
 {f : μ(f) ≤ θ} is non-empty it contains a function of complexity 0. So no
 one-sided threshold on any of them certifies more than the bound (a) that
-holds for every function with n essential variables. (For odd n the same holds
-for the five parity invariants and for degree; the three Fourier-type
-statements are proved here only for even n.)
+holds for every function with n essential variables. For odd n: the five
+parity invariants, degree and Fourier sparsity (AND_n has W(a) = ±2 for all
+a ≠ 0, so sparsity 2ⁿ, for every n) behave the same way. Nonlinearity and the
+Fourier L1 norm are covered here only for even n; for odd n the maximum
+nonlinearity is not known in general (it is attained by IP_{n−1} ⊕ x_n for
+n ≤ 7, per the second review), and at n = 3 the maximum L1 norm is 2.5 < 2^{3/2}.
 
 **Proof of (a).** Take a minimum chain with r gates. Form the undirected
 multigraph on the n inputs and r gates with one edge from each gate to each
@@ -408,8 +413,10 @@ exp(−Ω(2ⁿ)) (L-005). This matches what E4 observed at n = 4 and explains it
 combinations of invariants are not covered. These facts are standard; the
 lemma is bookkeeping, recorded so the invariants are not tried again.
 
-**Review status.** L-006 was added after the session's adversarial review
-pass started and has not been through it.
+**Review status.** Reviewed in the second adversarial pass (session 1): proofs
+correct; maxima and minima re-verified exhaustively at n = 3, 4 (all nine
+invariants) and the witnesses for n ≤ 12. Wording and the odd-n remarks were
+corrected after it.
 
 ---
 
@@ -440,6 +447,11 @@ solution precedes or equals a*, so #CSP(φ) = RANK(φ, a*). ∎
 (L-001(c) is not used: its formula ψ leaves Γ. That is why (3) needs a
 decision procedure.)
 
+**Which hypotheses are needed where.** (1) needs only that restrictions stay
+in the language (constants); (2) likewise; only (3), and hence the "only if"
+for RANK below, uses CSP(Γ) ∈ P. So *UNRANK(Γ) ∈ FP ⟺ #CSP(Γ) ∈ FP* holds
+for every Γ with constants, without any assumption on CSP(Γ).
+
 **Corollary (conditional).** Assume the counting dichotomy for Boolean
 constraint languages — #CSP(Γ) ∈ FP if every relation of Γ is affine (the
 solution set of a GF(2) linear system), and #P-complete otherwise
@@ -450,10 +462,13 @@ Assume also FP ≠ #P. Then, for Γ with constants and CSP(Γ) ∈ P:
 * For XOR-SAT, ranking and unranking are polynomial: a prefix count is 0 or
   2^{n − rank}, computed by Gaussian elimination. This direction is
   unconditional.
-* For 2-SAT (bijunctive) and Horn-SAT, where a solution can be *found* in
-  polynomial time, ranking and unranking are #P-hard. (For 2-SAT this needs
-  only Valiant's theorem that #monotone-2-SAT is #P-complete [Valiant79c, R];
-  monotone 2-clauses with constants are bijunctive.)
+* For the finite languages Γ_OR = {x ∨ y, {0}, {1}} (bijunctive) and
+  Γ_NAND = {¬x ∨ ¬y, {0}, {1}} (Horn), where a solution can be *found* in
+  polynomial time, ranking and unranking are #P-hard. This needs only
+  Valiant's theorem that #monotone-2-SAT is #P-complete [Valiant79c, R]: for
+  Γ_OR directly; for Γ_NAND by complementing every variable, which maps
+  solutions bijectively. ("2-SAT" and "Horn-SAT" are infinite families of
+  relations; hardness is stated for these finite sublanguages.)
 
 **Status of RQ-12 after L-007.** Settled (conditionally) for every Γ whose
 decision problem is in P. With constants, Schaefer's theorem [Schaefer78, V]
@@ -467,12 +482,16 @@ direction, (2) and (3) against brute force on 540 random formulas each of
 2-CNF, Horn-CNF and general CNF (n ≤ 9); and polynomial rank/unrank for 600
 random GF(2) systems (n ≤ 10) using elimination counts.
 
-**Reading.** The Piṅgala question (§5.1 of `05_…md`) now has a sharp answer
-for tractable languages with constants: direct indexing of a constrained
-solution list is possible exactly when the constraints are *linear over GF(2)*
-(the "only if" assuming FP ≠ #P and the recalled dichotomy) — essentially
-when the solution space is again a product-like object (an affine subspace),
-as the unconstrained {L, G}ⁿ is. Being able to find solutions quickly (2-SAT,
-Horn) is not enough.
+**Reading.** The Piṅgala question (§5.1 of `05_…md`) now has a sharp answer,
+in the worst case over a constraint language and for lexicographic order only:
+for languages with constants whose satisfiability is in P, direct indexing of
+the solution list is possible exactly when the constraints are *linear over
+GF(2)* (the "only if" assuming FP ≠ #P and the recalled dichotomy). In that
+case the solution set is an affine subspace, whose prefix counts are powers of
+two, much as for the unconstrained {L, G}ⁿ. Being able to find solutions
+quickly (2-SAT, Horn) is not enough.
 
-**Review status.** Added after the adversarial review pass started; not reviewed.
+**Review status.** Reviewed in the second adversarial pass (session 1): proofs
+correct as written; reductions re-tested on 1080 random formulas over finite
+languages, with every oracle query checked to be a Γ-formula. Hypotheses and
+the 2-SAT/Horn statement were sharpened after it. RQ-12′ remains open.

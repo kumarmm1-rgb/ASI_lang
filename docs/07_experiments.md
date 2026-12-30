@@ -23,7 +23,7 @@ point, MiniSat.
 | n | P(sat) at α = 4.0 | at 4.27 | at 4.5 | median conflicts at 4.27 |
 |---|---|---|---|---|
 | 50 | 0.770 | 0.550 | 0.405 | 41 |
-| 100 | 0.970 | 0.535 | 0.230 | 349 |
+| 100 | 0.970 | 0.535 | 0.230 | 348.5 |
 | 150 | 0.980 | 0.540 | 0.120 | 2,122 |
 | 200 | 0.990 | 0.505 | 0.035 | 18,413 |
 | 250 | 1.000 | 0.480 | 0.040 | 218,544 |
@@ -39,8 +39,11 @@ the n = 250 run early killed only its shell wrapper; the run completed, and
 **Follow-up (RQ-14, `analyze.py`).** Interpolated density at which
 P(sat) = ½: 4.307 (n = 50), 4.303 (100), 4.283 (150), 4.271 (200), 4.263
 (250). The drift downward toward ≈ 4.27 is
-consistent with the predicted threshold, but each value has a two-standard-
-error range about ±0.04, so the trend is suggestive, not established.
+consistent with the predicted threshold, but the uncertainty is comparable to
+the drift: inverting the curve at 0.5 ± 2·√(0.25/200) gives asymmetric ranges
+of a few hundredths (e.g. n = 50: −0.05/+0.09; n = 200: −0.03/+0.01). That
+inversion is a heuristic that ignores noise in neighbouring points. The trend
+is suggestive, not established.
 
 **Does not show.** Anything about worst-case complexity. It is one solver on
 one distribution at small n. With
@@ -231,27 +234,28 @@ symmetry-broken instance.
 |---|---|---|---|---|
 | 1 | 24 | 196 | 20–22 | 22 |
 | 2 | 52 | 635 | 50–51 | 57 |
-| 3 | 85 | 1,481 | 169–179 | 245 |
+| 3 | 85 | 1,481 | 168.5–179 | 245 |
 | 4 | 124 | 2,914 | 1,698–1,728 | 2,337 |
 | 5 | 170 | 5,147 | 12,951–13,337 | 19,488 |
 | 6 | 224 | 8,432 | 121,448 | 152,036 |
 
 Two observations:
 
-1. From r = 3 on, the proof found grows by a factor of roughly 8 to 10 per
-   additional gate, while the instance itself grows only polynomially.
+1. From r = 3 on, the median proof found grows by a factor of about 7.5 to
+   10.3 per additional gate, while the instance itself grows only
+   polynomially.
 2. At fixed r the median proof size is nearly the same whether the function's
    true complexity is r + 1 or r + 5 (the ranges in the table are the spread
-   of medians across those groups). Refuting "r gates suffice" costs about the
-   same for every function that needs more.
+   of medians across those groups). Refuting the symmetry-broken instance
+   "exactly r gates" costs about the same for every function that needs more.
 
-**Reading.** Observation 2 is the small-scale face of a known theme in proof
-complexity — that weak proof systems cannot prove circuit lower bounds
-efficiently for *any* function (recalled from the literature on
-proof-complexity generators; not verified, not cited). If the growth rate
-persisted it would also make brute-force certification impractical well
-before interesting sizes; six data points of one solver's proofs cannot show
-that it does.
+**Reading.** Observation 2 is expected: at fixed r the instances for different
+functions differ only in the 15 unit clauses fixing the output column, so
+similar proof sizes are unsurprising and are *not* evidence for any general
+theme. (An earlier version of this paragraph over-reached here; corrected after
+the second review.) If the growth rate in observation 1 persisted it would make
+brute-force certification impractical well before interesting sizes; six data
+points of one solver's proofs cannot show that it does.
 
 **Does not show.** Lower bounds on proof size: these are sizes of proofs one
 solver happened to find, hence *upper* bounds on the shortest RUP refutation.
@@ -259,7 +263,7 @@ Six data points do not establish a growth law.
 
 ---
 
-## E7 — Does negation help monotone functions? (follow-up, RQ-17)
+## E7 — Does non-monotonicity help monotone functions? (follow-up, RQ-17)
 
 **Question.** For a monotone f, compare C_mon(f), the minimum number of
 fan-in-2 AND/OR gates on uncomplemented inputs, with C(f) over the full basis.
@@ -267,11 +271,14 @@ What is the smallest monotone function for which C(f) < C_mon(f)?
 
 **Method.** `experiments/E2_exact_circuits/monotone.py` (n = 4) and
 `monotone5.py` (n = 5). The E2 encoder gained a `basis` option that forbids
-every operation outside a given list. L-004 carries over to the monotone
-basis: its deletion and reordering arguments never introduce an operation
-other than by composing with the identity, so a minimum AND/OR chain can be
-taken used and ordered (AND and OR are normal and non-degenerate, and a
-strictness violation such as AND(a, a) = a is a removable gate).
+every operation outside a given list (the list must be closed under swapping
+arguments, which the encoder now asserts). L-004 carries over to the monotone
+basis: its deletion arguments only compose operations with the identity, and
+its reordering argument transposes the arguments of some later gates, which
+is harmless because AND and OR are symmetric. So a minimum AND/OR chain can be
+taken used and ordered; AND and OR are normal and non-degenerate, and a
+strictness violation such as AND(a, a) = a is a removable gate. L-003 is the
+identity on AND/OR chains.
 
 **Result, n = 4.** All 166 non-constant monotone functions have
 **C_mon = C**: no gap at all. Every monotone lower bound was certified
@@ -281,11 +288,25 @@ functions needing 7 gates are the thresholds "at least 2 of 4" and "at least 3
 of 4" (one NPN class).
 
 **Result, n = 5: in progress** (`monotone5.py`, 208 permutation classes of
-non-constant monotone functions). Per class, C_mon is computed exactly, then
-one full-basis query is made at C_mon − 1 with a 120-second limit. A *gap*
-would be certified by a re-simulated circuit. "No gap" is reported only when
-that query returns UNSAT (solver answer, not RUP-certified), and "unknown" when
-it times out. Interim results are in `results_monotone_n5.json`.
+non-constant monotone functions). Per class, C_mon is computed exactly; then
+the symmetry-broken full-basis encoding is queried at *every* r from the
+trivial bound (essential variables − 1) up to C_mon − 1, with a 120-second limit
+per query. A *gap* would be certified by a re-simulated circuit. "No gap" is
+reported only when every one of those queries returns UNSAT (solver answers,
+not RUP-certified), and "unknown" when one times out. (A first version queried
+only r = C_mon − 1, which is not sound because that encoding is not monotone in
+r; see F-007. The run was corrected and resumed before results were used.)
+
+*Independent evidence from the second review* (reviewer's own exhaustive C++
+chain enumeration, outside the repository): every monotone 5-variable
+function with C_mon ≤ 7 has C = C_mon over B₂, i.e. **no gap for C_mon ≤ 7**,
+and every function with C_mon ≥ 8 has C ≥ 7. The C_mon distribution over all
+7,579 functions is 0:5, 1:20, 2:80, 3:260, 4:542, 5:820, 6:1860, 7:1664, ≥ 8:
+2328.
+
+Comparing with the full basis B₂ (which includes XOR) is stronger than RQ-17's
+De Morgan basis {AND, OR, NOT} in one direction only: "no gap over B₂" implies
+no gap over De Morgan circuits, but a B₂ gap would not by itself answer RQ-17.
 
 **Does not show.** Anything about asymptotic gaps, which are known to be
 exponential for some explicit monotone functions [Tardos88, R]. The question
