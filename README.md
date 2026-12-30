@@ -34,6 +34,9 @@ Read `docs/11_self_evaluation.md` before trusting anything else.
 | The nine fail for every even n, not just n = 4: each attains its maximum on a function of complexity n − 1 | Proved (assembles standard facts) | L-006 |
 | …and the tenth provably cannot be a "large, useful" property: MOD 3 has dense ANF under every negation and linear-size circuits | Proved (elementary, likely folklore) | L-005, E4b |
 | CDCL solver effort grows exponentially on pigeonhole and Tseitin formulas (least-squares fits over 6–7 sizes: 2^(2.95·n), 2^(0.25·|V|); no error estimates), while Gaussian elimination decides the Tseitin ones in microseconds | Observed (illustrates published theorems) | E3 |
+| Monotone functions: AND/OR circuits are never beaten by general circuits at 4 variables; at 5 variables no such case was found (6,006 of 7,579 functions settled, the rest undecided within time limits) | Certified (n = 4); solver answers (n = 5) | E7 |
+| Formula size equals circuit size for all but 368 four-variable functions, which need one extra gate | Certified | E8 |
+| On 5 variables, [|x| ≡ 0 mod 3] needs 8–10 gates; [|x| ≡ 1 mod 3] and "exactly 2 of 5" need 8–9 | Lower bounds certified, upper bounds by explicit circuits | E9 |
 | Random 3-SAT threshold near α ≈ 4.27 with a solver hardness peak | Observed (reproduces known behaviour) | E1 |
 
 ## Map

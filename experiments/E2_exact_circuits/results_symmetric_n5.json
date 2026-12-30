@@ -1,0 +1,71 @@
+[
+ {
+  "name": "PARITY5 (sanity: C = 4)",
+  "f": 2523490710,
+  "status": "exact: C = 4 (matches the bound of L-006(a); no refutation needed)",
+  "circuit": [
+   [
+    1,
+    4,
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    3,
+    5,
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    0,
+    6,
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    2,
+    7,
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  ],
+  "certified_unsat_up_to": null,
+  "lemmas": 0
+ },
+ {
+  "name": "MOD3_5 = [|x| = 0 mod 3]",
+  "f": 375941249,
+  "status": "bound only: C > 7 (query at r = 8 timed out after 900 s)",
+  "circuit": null,
+  "certified_unsat_up_to": 7,
+  "lemmas": 1657642
+ },
+ {
+  "name": "EXACT2_5 = [|x| = 2]",
+  "f": 18224744,
+  "status": "bound only: C > 7 (query at r = 8 timed out after 900 s)",
+  "circuit": null,
+  "certified_unsat_up_to": 7,
+  "lemmas": 1572162
+ },
+ {
+  "name": "MOD3_5 shifted = [|x| = 1 mod 3]",
+  "f": 1753317654,
+  "status": "bound only: C > 7 (query at r = 8 timed out after 900 s)",
+  "circuit": null,
+  "certified_unsat_up_to": 7,
+  "lemmas": 1908780
+ }
+]

@@ -1,6 +1,6 @@
 # 7. Computational experiments — designs and results
 
-The five planned experiments (E1–E5) and three follow-ups (E6–E8) were run in session 1 (2026-12-30). Each entry states what the
+The five planned experiments (E1–E5) and four follow-ups (E6–E9) were run in session 1 (2026-12-30). Each entry states what the
 experiment **does not** show. Raw logs are next to the code. Seeds are fixed
 in the scripts (20261230).
 
@@ -287,9 +287,29 @@ Distribution of C_mon: 0:4, 1:12, 2:32, 3:52, 4:16, 5:44, 6:4, 7:2. The two
 functions needing 7 gates are the thresholds "at least 2 of 4" and "at least 3
 of 4" (one NPN class).
 
-**Result, n = 5: in progress** (`monotone5.py`, 208 permutation classes of
-non-constant monotone functions). Per class, C_mon is computed exactly; then
-the symmetry-broken full-basis encoding is queried at *every* r from the
+**Result, n = 5** (`monotone5.py`, 208 permutation classes = 7,579 non-constant
+monotone functions; `results_monotone_n5.json`, `monotone_n5.log`).
+
+| | classes | functions |
+|---|---|---|
+| gap found (B₂ strictly smaller) | **0** | **0** |
+| no gap shown | 158 | 6,006 |
+| gap undecided (a B₂ query timed out; C_mon = 8 or 9) | 43 | 1,490 |
+| C_mon undecided (monotone search refuted r ≤ 8, so C_mon ≥ 9) | 7 | 83 |
+
+C_mon over all 7,579 functions: 0:5, 1:20, 2:80, 3:260, 4:542, 5:820, 6:1860,
+7:1664, 8: ≥ 755 (exact for 1,835 functions), 9: ≥ 410, ≥ 9 unresolved: 83.
+For C_mon ≤ 7 this distribution, and the total 2,328 with C_mon ≥ 8, agree
+exactly with the second reviewer's independent exhaustive search.
+
+**Status of RQ-17 at n = 5.** No monotone 5-variable function is known to
+benefit from non-monotone gates. Shown here for 6,006 of 7,579 functions
+(solver answers, not RUP-certified), and by the reviewer's exhaustive search
+for all functions with C_mon ≤ 7. Open for the 1,573 functions with C_mon ≥ 8
+where a query timed out.
+
+Method details: Per class, C_mon is computed exactly
+(120-second limit per query); then the symmetry-broken full-basis encoding is queried at *every* r from the
 trivial bound (essential variables − 1) up to C_mon − 1, with a 120-second limit
 per query. A *gap* would be certified by a re-simulated circuit. "No gap" is
 reported only when every one of those queries returns UNSAT (solver answers,
@@ -354,6 +374,41 @@ nothing about it.
 
 **Does not show.** Anything asymptotic; no comparison with Knuth's published
 formula-length table was made (not consulted).
+
+---
+
+## E9 — Certified lower bounds for symmetric 5-variable functions (follow-up, RQ-01)
+
+**Question.** Exact B₂ circuit complexity of MOD3₅ = [|x| ≡ 0 mod 3],
+[|x| ≡ 1 mod 3] and EXACT2₅ = [|x| = 2] on five variables.
+
+**Method.** `experiments/E2_exact_circuits/symmetric5.py`: symmetry-broken
+encoding at r = 4, 5, … (r < 4 is excluded by L-006(a)), CaDiCaL with a
+15-minute limit per query, and every UNSAT proof replayed by `rupcheck`. By
+L-004 Claim B, refuting every r < s proves C(f) ≥ s. Upper bounds:
+`symmetric5_upper.py`, plain encoding, satisfiable at r iff C(f) ≤ r.
+Parity is included as a sanity check (C = 4).
+
+**Result.**
+
+| function | certified lower bound | lemmas replayed | upper bound |
+|---|---|---|---|
+| PARITY₅ (sanity) | 4 = exact | — | 4 |
+| [|x| ≡ 0 mod 3] | **C ≥ 8** | 1,657,642 | **≤ 10** (explicit circuit) |
+| [|x| ≡ 1 mod 3] | **C ≥ 8** | 1,908,780 | **≤ 9** |
+| [|x| = 2] | **C ≥ 8** | 1,572,162 | **≤ 9** |
+
+So C([|x| ≡ 0 mod 3]) ∈ {8, 9, 10}, and C([|x| ≡ 1 mod 3]),
+C([|x| = 2]) ∈ {8, 9}. Lower-bound queries at r = 8 timed out after 15 minutes;
+upper-bound queries (plain encoding, downward from 14, 5-minute limit) found
+circuits down to the sizes shown and then timed out at the next size. The
+upper-bound circuits are stored in `results_symmetric_n5_upper.json` and were
+re-simulated by a second, independent evaluator. The refutation at r = 7 took 4–7 minutes of solving per
+function, and its proofs (≈ 1.5 million lemmas, ≈ 220 MB) made the checker's
+deletion support necessary (F-008).
+
+**Does not show.** Anything asymptotic. These bounds are tiny compared with
+the 2ⁿ/n regime and say nothing about explicit lower bounds for growing n.
 
 ---
 

@@ -39,6 +39,15 @@ So one UNSAT at C_mon − 1 cannot exclude C ≤ C_mon − 2. Found by the secon
 review before any wrong conclusion was drawn. Fix: refute every r from the
 trivial bound to C_mon − 1 (or use the plain encoding, which is monotone).
 
+**F-008. A RUP checker that ignores deletions, on large proofs.** Sound but
+impractical: on a 220 MB proof (1.5 million lemmas, MOD 3 at n = 5, r = 7) it
+had not finished after 28 minutes. With deletion support (lazy removal from
+watch lists; derived top-level literals kept) the same proof verifies in
+4 minutes. Deletion support was fuzzed before use: with `--ignore-deletions`
+the differential fuzzer reports 0 disagreements; with deletions every
+disagreement is "checker rejects, reference (which ignores deletions)
+accepts", and 0 unsound acceptances.
+
 **F-004. Extrapolating invariant rankings from n = 4.** Methodological
 failure caught in-session: the n = 4 winner is the asymptotic loser. Rule
 adopted: no invariant is called promising without an attempt at an L-005-type
