@@ -1,0 +1,47 @@
+[
+ {
+  "name": "PARITY5 (sanity: C = 4)",
+  "f": 2523490710,
+  "status": "exact: C = 4 (UNSAT at every r < 4 RUP-certified)",
+  "circuit": [
+   [
+    1,
+    4,
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    3,
+    5,
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    0,
+    6,
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    2,
+    7,
+    [
+     1,
+     1,
+     0
+    ]
+   ]
+  ],
+  "certified_unsat_up_to": null,
+  "lemmas": 0
+ }
+]
