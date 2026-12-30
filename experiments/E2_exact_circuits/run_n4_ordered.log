@@ -1,0 +1,11 @@
+NPN classes: 222
+distribution of C(f) over all 65536 functions:
+  C = 0 : 10
+  C = 1 : 60
+  C = 2 : 456
+  C = 3 : 2474
+  C = 4 : 10624
+  C = 5 : 24184
+  C = 6 : 25008
+  C = 7 : 2720
+wall seconds: 19.5

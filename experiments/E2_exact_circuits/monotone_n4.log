@@ -1,0 +1,12 @@
+non-constant monotone functions of 4 variables: 166 (Dedekind number minus 2)
+distribution of Cmon - C: {0: 166}
+max Cmon: 7
+largest gaps (truth table hex, C, Cmon):
+   0xaaaa  C=0  Cmon=0
+   0xcccc  C=0  Cmon=0
+   0xf0f0  C=0  Cmon=0
+   0xff00  C=0  Cmon=0
+   0x8888  C=1  Cmon=1
+   0xa0a0  C=1  Cmon=1
+   0xaa00  C=1  Cmon=1
+   0xc0c0  C=1  Cmon=1

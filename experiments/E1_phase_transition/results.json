@@ -1,0 +1,511 @@
+{
+ "seed": 20261230,
+ "solver": "minisat22",
+ "note": "Reconstructed from run.log. The run was stopped by hand during n=250, alpha=4.30; n=250 is complete only for alpha <= 4.27.",
+ "rows": [
+  {
+   "n": 50,
+   "alpha": 3.0,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 2.0,
+   "mean_conflicts": 3.4
+  },
+  {
+   "n": 50,
+   "alpha": 3.5,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 7.0,
+   "mean_conflicts": 11.0
+  },
+  {
+   "n": 50,
+   "alpha": 3.8,
+   "trials": 200,
+   "p_sat": 0.965,
+   "median_conflicts": 12.5,
+   "mean_conflicts": 20.3
+  },
+  {
+   "n": 50,
+   "alpha": 4.0,
+   "trials": 200,
+   "p_sat": 0.77,
+   "median_conflicts": 24.5,
+   "mean_conflicts": 35.1
+  },
+  {
+   "n": 50,
+   "alpha": 4.1,
+   "trials": 200,
+   "p_sat": 0.73,
+   "median_conflicts": 29.5,
+   "mean_conflicts": 38.6
+  },
+  {
+   "n": 50,
+   "alpha": 4.2,
+   "trials": 200,
+   "p_sat": 0.71,
+   "median_conflicts": 38.5,
+   "mean_conflicts": 39.9
+  },
+  {
+   "n": 50,
+   "alpha": 4.27,
+   "trials": 200,
+   "p_sat": 0.55,
+   "median_conflicts": 41.0,
+   "mean_conflicts": 43.9
+  },
+  {
+   "n": 50,
+   "alpha": 4.3,
+   "trials": 200,
+   "p_sat": 0.505,
+   "median_conflicts": 45.0,
+   "mean_conflicts": 47.0
+  },
+  {
+   "n": 50,
+   "alpha": 4.4,
+   "trials": 200,
+   "p_sat": 0.43,
+   "median_conflicts": 49.5,
+   "mean_conflicts": 45.3
+  },
+  {
+   "n": 50,
+   "alpha": 4.5,
+   "trials": 200,
+   "p_sat": 0.405,
+   "median_conflicts": 48.0,
+   "mean_conflicts": 45.9
+  },
+  {
+   "n": 50,
+   "alpha": 4.7,
+   "trials": 200,
+   "p_sat": 0.165,
+   "median_conflicts": 51.0,
+   "mean_conflicts": 50.6
+  },
+  {
+   "n": 50,
+   "alpha": 5.0,
+   "trials": 200,
+   "p_sat": 0.05,
+   "median_conflicts": 44.5,
+   "mean_conflicts": 46.2
+  },
+  {
+   "n": 50,
+   "alpha": 5.5,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 36.5,
+   "mean_conflicts": 38.4
+  },
+  {
+   "n": 50,
+   "alpha": 6.0,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 31.5,
+   "mean_conflicts": 32.1
+  },
+  {
+   "n": 100,
+   "alpha": 3.0,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 4.0,
+   "mean_conflicts": 6.0
+  },
+  {
+   "n": 100,
+   "alpha": 3.5,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 16.5,
+   "mean_conflicts": 29.3
+  },
+  {
+   "n": 100,
+   "alpha": 3.8,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 52.5,
+   "mean_conflicts": 88.4
+  },
+  {
+   "n": 100,
+   "alpha": 4.0,
+   "trials": 200,
+   "p_sat": 0.97,
+   "median_conflicts": 136.5,
+   "mean_conflicts": 203.8
+  },
+  {
+   "n": 100,
+   "alpha": 4.1,
+   "trials": 200,
+   "p_sat": 0.835,
+   "median_conflicts": 195.0,
+   "mean_conflicts": 246.2
+  },
+  {
+   "n": 100,
+   "alpha": 4.2,
+   "trials": 200,
+   "p_sat": 0.615,
+   "median_conflicts": 315.5,
+   "mean_conflicts": 330.5
+  },
+  {
+   "n": 100,
+   "alpha": 4.27,
+   "trials": 200,
+   "p_sat": 0.535,
+   "median_conflicts": 348.5,
+   "mean_conflicts": 341.4
+  },
+  {
+   "n": 100,
+   "alpha": 4.3,
+   "trials": 200,
+   "p_sat": 0.505,
+   "median_conflicts": 349.5,
+   "mean_conflicts": 337.1
+  },
+  {
+   "n": 100,
+   "alpha": 4.4,
+   "trials": 200,
+   "p_sat": 0.305,
+   "median_conflicts": 371.5,
+   "mean_conflicts": 370.9
+  },
+  {
+   "n": 100,
+   "alpha": 4.5,
+   "trials": 200,
+   "p_sat": 0.23,
+   "median_conflicts": 351.0,
+   "mean_conflicts": 355.6
+  },
+  {
+   "n": 100,
+   "alpha": 4.7,
+   "trials": 200,
+   "p_sat": 0.035,
+   "median_conflicts": 324.5,
+   "mean_conflicts": 336.7
+  },
+  {
+   "n": 100,
+   "alpha": 5.0,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 250.5,
+   "mean_conflicts": 259.7
+  },
+  {
+   "n": 100,
+   "alpha": 5.5,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 195.0,
+   "mean_conflicts": 198.1
+  },
+  {
+   "n": 100,
+   "alpha": 6.0,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 142.0,
+   "mean_conflicts": 147.3
+  },
+  {
+   "n": 150,
+   "alpha": 3.0,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 5.0,
+   "mean_conflicts": 9.1
+  },
+  {
+   "n": 150,
+   "alpha": 3.5,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 44.0,
+   "mean_conflicts": 59.8
+  },
+  {
+   "n": 150,
+   "alpha": 3.8,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 164.5,
+   "mean_conflicts": 303.7
+  },
+  {
+   "n": 150,
+   "alpha": 4.0,
+   "trials": 200,
+   "p_sat": 0.98,
+   "median_conflicts": 505.0,
+   "mean_conflicts": 973.1
+  },
+  {
+   "n": 150,
+   "alpha": 4.1,
+   "trials": 200,
+   "p_sat": 0.82,
+   "median_conflicts": 839.0,
+   "mean_conflicts": 1860.8
+  },
+  {
+   "n": 150,
+   "alpha": 4.2,
+   "trials": 200,
+   "p_sat": 0.635,
+   "median_conflicts": 1936.0,
+   "mean_conflicts": 2369.6
+  },
+  {
+   "n": 150,
+   "alpha": 4.27,
+   "trials": 200,
+   "p_sat": 0.54,
+   "median_conflicts": 2121.5,
+   "mean_conflicts": 2383.6
+  },
+  {
+   "n": 150,
+   "alpha": 4.3,
+   "trials": 200,
+   "p_sat": 0.45,
+   "median_conflicts": 2420.5,
+   "mean_conflicts": 2644.5
+  },
+  {
+   "n": 150,
+   "alpha": 4.4,
+   "trials": 200,
+   "p_sat": 0.245,
+   "median_conflicts": 2434.0,
+   "mean_conflicts": 2474.1
+  },
+  {
+   "n": 150,
+   "alpha": 4.5,
+   "trials": 200,
+   "p_sat": 0.12,
+   "median_conflicts": 2203.5,
+   "mean_conflicts": 2367.9
+  },
+  {
+   "n": 150,
+   "alpha": 4.7,
+   "trials": 200,
+   "p_sat": 0.025,
+   "median_conflicts": 1722.5,
+   "mean_conflicts": 1749.8
+  },
+  {
+   "n": 150,
+   "alpha": 5.0,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 1079.0,
+   "mean_conflicts": 1121.3
+  },
+  {
+   "n": 150,
+   "alpha": 5.5,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 672.5,
+   "mean_conflicts": 695.5
+  },
+  {
+   "n": 150,
+   "alpha": 6.0,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 463.0,
+   "mean_conflicts": 479.5
+  },
+  {
+   "n": 200,
+   "alpha": 3.0,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 6.0,
+   "mean_conflicts": 10.8
+  },
+  {
+   "n": 200,
+   "alpha": 3.5,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 81.5,
+   "mean_conflicts": 102.5
+  },
+  {
+   "n": 200,
+   "alpha": 3.8,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 350.0,
+   "mean_conflicts": 668.7
+  },
+  {
+   "n": 200,
+   "alpha": 4.0,
+   "trials": 200,
+   "p_sat": 0.99,
+   "median_conflicts": 1682.5,
+   "mean_conflicts": 4742.8
+  },
+  {
+   "n": 200,
+   "alpha": 4.1,
+   "trials": 200,
+   "p_sat": 0.885,
+   "median_conflicts": 5386.5,
+   "mean_conflicts": 13164.3
+  },
+  {
+   "n": 200,
+   "alpha": 4.2,
+   "trials": 200,
+   "p_sat": 0.65,
+   "median_conflicts": 13704.5,
+   "mean_conflicts": 21948.4
+  },
+  {
+   "n": 200,
+   "alpha": 4.27,
+   "trials": 200,
+   "p_sat": 0.505,
+   "median_conflicts": 18412.5,
+   "mean_conflicts": 23734.8
+  },
+  {
+   "n": 200,
+   "alpha": 4.3,
+   "trials": 200,
+   "p_sat": 0.34,
+   "median_conflicts": 22521.0,
+   "mean_conflicts": 24609.2
+  },
+  {
+   "n": 200,
+   "alpha": 4.4,
+   "trials": 200,
+   "p_sat": 0.22,
+   "median_conflicts": 19461.5,
+   "mean_conflicts": 22228.4
+  },
+  {
+   "n": 200,
+   "alpha": 4.5,
+   "trials": 200,
+   "p_sat": 0.035,
+   "median_conflicts": 17790.0,
+   "mean_conflicts": 18743.0
+  },
+  {
+   "n": 200,
+   "alpha": 4.7,
+   "trials": 200,
+   "p_sat": 0.005,
+   "median_conflicts": 10576.5,
+   "mean_conflicts": 11806.9
+  },
+  {
+   "n": 200,
+   "alpha": 5.0,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 5185.0,
+   "mean_conflicts": 5821.0
+  },
+  {
+   "n": 200,
+   "alpha": 5.5,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 2510.5,
+   "mean_conflicts": 2644.7
+  },
+  {
+   "n": 200,
+   "alpha": 6.0,
+   "trials": 200,
+   "p_sat": 0.0,
+   "median_conflicts": 1496.5,
+   "mean_conflicts": 1551.6
+  },
+  {
+   "n": 250,
+   "alpha": 3.0,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 7.0,
+   "mean_conflicts": 12.8
+  },
+  {
+   "n": 250,
+   "alpha": 3.5,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 128.0,
+   "mean_conflicts": 176.6
+  },
+  {
+   "n": 250,
+   "alpha": 3.8,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 1093.0,
+   "mean_conflicts": 2362.9
+  },
+  {
+   "n": 250,
+   "alpha": 4.0,
+   "trials": 200,
+   "p_sat": 1.0,
+   "median_conflicts": 5785.0,
+   "mean_conflicts": 19399.6
+  },
+  {
+   "n": 250,
+   "alpha": 4.1,
+   "trials": 200,
+   "p_sat": 0.94,
+   "median_conflicts": 24234.5,
+   "mean_conflicts": 99325.0
+  },
+  {
+   "n": 250,
+   "alpha": 4.2,
+   "trials": 200,
+   "p_sat": 0.69,
+   "median_conflicts": 137480.5,
+   "mean_conflicts": 228020.7
+  },
+  {
+   "n": 250,
+   "alpha": 4.27,
+   "trials": 200,
+   "p_sat": 0.48,
+   "median_conflicts": 218544.0,
+   "mean_conflicts": 265800.5
+  }
+ ]
+}

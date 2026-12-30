@@ -1,0 +1,47 @@
+# Failed approaches
+
+Entries F-001..F-004 are this project's own. F-101.. record failures from the
+literature that any future idea must be tested against; their descriptions are
+**recalled from memory** unless marked otherwise.
+
+**F-001. Predict circuit complexity from one classical invariant.**
+Tried (E4): essential variables, GF(2) degree, nonlinearity, Fourier sparsity,
+spectral norm, max sensitivity, total influence, balance, decision-tree depth.
+Result: none certifies even C ≥ 4 at n = 4 by a threshold; rank correlations
+with C between 0.10 and 0.47. Why it fails: each attains its maximum on a function
+of complexity n − 1 (L-006; X-004 are the n = 4 instances). To revisit: only
+with two-sided or combined conditions, or an invariant with no such witness.
+
+**F-002. ANF sparsity as a hardness measure.** Looked good at n = 4
+(ρ = 0.715); provably useless as a large property (L-005, X-001). To revisit:
+only in the sparse regime of RQ-05.
+
+**F-003. Lean 4 as the proof assistant.** The toolchain host is not reachable
+under this environment's network policy. Replaced by Coq 8.18 from the Ubuntu
+archive. To revisit: if the environment's allowed hosts change.
+
+**F-004. Extrapolating invariant rankings from n = 4.** Methodological
+failure caught in-session: the n = 4 winner is the asymptotic loser. Rule
+adopted: no invariant is called promising without an attempt at an L-005-type
+witness first.
+
+**F-101. P = NP via a polynomial-size linear program for TSP.** Refuted:
+symmetric extended formulations must be exponential [Yannakakis91, R]; all
+extended formulations must be [FMPTW15, R]. Test for our ideas: does the
+method yield a compact LP for an NP-hard polytope?
+
+**F-102. P ≠ NP via solution-space geometry of random k-SAT (2010 claimed
+proof).** Community analysis found, among other problems, that the argument
+did not distinguish k-SAT from k-XORSAT, which has comparable geometry and is
+in P (recalled). Test: RQ-15, the XOR-SAT test.
+
+**F-103. P ≠ NP by extending monotone approximation methods to general
+circuits (2017 claimed proof, withdrawn by its author).** The argument would
+have applied to a monotone function with polynomial general circuits
+[Tardos88, R] (recalled). Test: does the argument distinguish the target from
+a Tardos-type function?
+
+**F-104. Diagonalization alone.** Relativizes [BGS75, V].
+
+**F-105. "Most functions have property Q, easy functions lack it", Q
+efficiently checkable.** Natural [RR97, V]. L-005 is a concrete instance.

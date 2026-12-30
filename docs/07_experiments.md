@@ -1,0 +1,305 @@
+# 7. Computational experiments — designs and results
+
+The five planned experiments (E1–E5) and two follow-ups (E6, E7) were run in session 1 (2026-12-30). Each entry states what the
+experiment **does not** show. Raw logs are next to the code. Seeds are fixed
+in the scripts (20261230).
+
+Environment: 4 cores, Python 3.13, PySAT 1.9 (CaDiCaL 1.5.3, MiniSat 2.2),
+CaDiCaL 1.7.3 binary, g++, Coq 8.18.
+
+---
+
+## E1 — Satisfiability threshold and hardness peak of random 3-SAT
+
+**Question.** Where does uniform random 3-SAT change from almost surely
+satisfiable to almost surely unsatisfiable, and where is a CDCL solver slowest?
+
+**Method.** `experiments/E1_phase_transition/phase_transition.py`: n ∈ {50,
+100, 150, 200, 250}, clause density α = m/n from 3.0 to 6.0, 200 formulas per
+point, MiniSat.
+
+**Result** (excerpt; full table in `run.log`):
+
+| n | P(sat) at α = 4.0 | at 4.27 | at 4.5 | median conflicts at 4.27 |
+|---|---|---|---|---|
+| 50 | 0.770 | 0.550 | 0.405 | 41 |
+| 100 | 0.970 | 0.535 | 0.230 | 349 |
+| 150 | 0.980 | 0.540 | 0.120 | 2,122 |
+| 200 | 0.990 | 0.505 | 0.035 | 18,413 |
+| 250 | 1.000 | 0.480 | — | 218,544 |
+
+The transition sharpens with n and the curves cross near α ≈ 4.27,
+consistent with the cavity-method prediction ≈ 4.267 [MMZ06]. Median conflicts
+peak near the threshold and, at the threshold, grow by roughly a factor of 6
+to 12 per 50 added variables over this range. (The n = 250 run was stopped by
+hand after α = 4.27: each further point cost over ten CPU-minutes and would
+not have changed the picture. `results.json` was rebuilt from `run.log`.)
+
+**Follow-up (RQ-14, `analyze.py`).** Interpolated density at which
+P(sat) = ½: 4.307 (n = 50), 4.303 (100), 4.283 (150), 4.271 (200), 4.263
+(250; that row stops at α = 4.27). The drift downward toward ≈ 4.27 is
+consistent with the predicted threshold, but each value has a two-standard-
+error range about ±0.04, so the trend is suggestive, not established.
+
+**Does not show.** Anything about worst-case complexity. It is one solver on
+one distribution at small n. With
+200 samples, a proportion near 0.5 has a standard error of about 0.035.
+
+---
+
+## E2 — Exact circuit complexity of every 4-variable function, with certificates
+
+**Question.** What is the minimum number of two-input gates (any of the 16
+binary operations) needed for each of the 65,536 functions of four variables?
+
+**Method.** `experiments/E2_exact_circuits/`. One representative per NPN class
+(222 classes). For each, SAT instances "there is a chain with exactly r gates"
+for r = 1, 2, … until satisfiable (`encode.py`, `run_exact.py`).
+* Upper bounds: every model is decoded to a circuit and re-simulated by code
+  that does not use the encoding.
+* Lower bounds: every unsatisfiable instance is refuted by CaDiCaL with a
+  clausal proof, replayed by our own checker `lib/rupcheck.cpp` (`certify.py`).
+* Three encodings — symmetry-broken with gate ordering, symmetry-broken
+  without ordering, and plain — were run independently.
+
+**Result.**
+
+| C(f) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| functions | 10 | 60 | 456 | 2,474 | 10,624 | 24,184 | 25,008 | 2,720 |
+| NPN classes | 2 | 2 | 5 | 20 | 34 | 75 | 72 | 12 |
+
+* All three encodings agree on all 222 classes (wall time 20 s, 63 s, 144 s).
+* 879 unsatisfiable instances (every r < C for every class, symmetry-broken
+  encoding) were refuted and **all 879 proofs passed the independent checker**
+  (2,976,577 proof lemmas replayed; 2 min 45 s).
+* The table equals the one attributed to Knuth (TAOCP 4A §7.1.2), per the
+  librarian's lookup of a secondary source [HSTD17]. We had recalled the
+  function counts from memory before the run; the class counts were not
+  recalled and match as well.
+* Mean complexity 5.20; 79.2% of functions need ≥ 5 gates, 42.3% need ≥ 6,
+  4.15% need the maximum 7.
+* Same method for n = 3: 8, 30, 114, 80, 24 (maximum 4).
+* The counting bound L-002 proves only "some function needs ≥ 3 gates" at
+  n = 4 (`counting_bound.py`).
+
+Plain-encoding certification (one refutation at r = C − 1 per class, needing
+fewer side lemmas): **222 of 222 classes verified** — 218 refutations, 6,782,174 proof lemmas replayed by the independent checker (`certify_plain.log`). So every lower bound in the table is certified twice, by two different encodings.
+
+**Does not show.** Anything asymptotic. The result is a reproduction of a
+known table; its value is that the pipeline is validated and the data is
+certified. Trust base: `encode.py`, `rupcheck.cpp`, and lemmas L-003 (Coq) and
+L-004 (prose).
+
+---
+
+## E3 — Hard for a proof system is not hard to compute
+
+**Question.** How does CDCL effort scale on two families with known
+exponential resolution lower bounds, and how does that compare with a
+different polynomial-time method on the *same instances*?
+
+**Method.** `experiments/E3_proof_hardness/proof_hardness.py`. Pigeonhole
+PHP(n+1 → n); Tseitin parity formulas on random connected 3-regular graphs
+with odd total charge (7 graphs per size). MiniSat conflicts; Gaussian
+elimination over GF(2) for Tseitin.
+
+**Result.**
+
+| holes | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|
+| conflicts | 201 | 2,498 | 11,530 | 39,063 | 510,308 | 10,712,415 | > 2·10⁷ (budget) |
+
+Fit for 5–10 holes: conflicts ≈ 2^(2.95·holes). Deciding the instance
+otherwise: compare two integers.
+
+| Tseitin vertices | 18 | 30 | 42 | 54 | 66 | 70 |
+|---|---|---|---|---|---|---|
+| median conflicts | 294 | 1,877 | 12,976 | 105,369 | 621,428 | > 5·10⁶ (budget) |
+| Gaussian elimination | 10 µs | 30 µs | 40 µs | 50 µs | 80 µs | 60 µs |
+
+Fit for ≥ 18 vertices: median conflicts ≈ 2^(0.25·vertices).
+
+**Reading.** Exponential growth is what the theorems [Haken85, Urquhart87]
+require of any resolution-based method. The same instances are trivial for an
+algorithm outside that proof system. This is the concrete content of the rule
+"slow algorithms are not evidence for P ≠ NP".
+
+**Does not show.** That the fits are the true asymptotic rates (six or seven
+points each; a single solver; seven graphs per size).
+
+---
+
+## E4 — Which cheap invariants predict exact circuit complexity?
+
+**Question.** Using E2 as ground truth: which polynomial-time-in-2ⁿ,
+NPN-invariant measures of a truth table predict C(f), and can any threshold on
+them *certify* a lower bound?
+
+**Method.** `experiments/E4_invariants/invariants.py`. Ten invariants over all
+65,536 functions. For each: Spearman rank correlation with C; the sound lower
+bound "minimum C over functions sharing this invariant value"; and the densest
+threshold property {μ ≥ θ} or {μ ≤ θ} all of whose members have C ≥ s.
+
+**Result.**
+
+| Invariant | Spearman ρ | density certifying C ≥ 4 | C ≥ 5 | C ≥ 6 |
+|---|---|---|---|---|
+| essential variables | 0.211 | 0 | 0 | 0 |
+| GF(2) degree | 0.097 | 0 | 0 | 0 |
+| nonlinearity | 0.181 | 0 | 0 | 0 |
+| Fourier sparsity | 0.118 | 0 | 0 | 0 |
+| Fourier L1 norm | 0.148 | 0 | 0 | 0 |
+| max sensitivity | 0.250 | 0 | 0 | 0 |
+| total influence | 0.467 | 0 | 0 | 0 |
+| balance | 0.192 | 0 | 0 | 0 |
+| decision-tree depth | 0.154 | 0 | 0 | 0 |
+| **ANF sparsity, minimised over negations (σ)** | **0.715** | **0.717** | **0.127** | **0.002** |
+
+True densities: C ≥ 4: 0.954; C ≥ 5: 0.792; C ≥ 6: 0.423; C ≥ 7: 0.042.
+
+* Nine of ten invariants certify nothing beyond the trivial bound: each has a
+  function of extreme invariant value and minimal complexity (e.g. the bent
+  function x₀x₁ ⊕ x₂x₃ and the 4-input AND both have C = 3).
+* All ten together separate 182 value-vectors (there are 222 NPN classes) and
+  give a sound bound that is tight for 85% of functions — but that is a lookup
+  table over n = 4, not an explanation.
+
+**Follow-up E4b** (`mod3_sparsity.py`, `pairs_sparsity.py`). Does the one
+winner survive as n grows? **No.** Lemma L-005 proves that MOD 3 has
+σ ≥ (2^{n+1} − 8)/3 — above what a random function has except with probability
+exp(−Ω(2ⁿ)) — and linear circuits. The exact sparsity formula was checked for
+every input negation up to n = 10 and sampled up to n = 14; a second, simpler
+witness (a product of disjoint XORs, σ = 2^{n/2}, C = n − 1) was checked up to
+n = 12.
+
+**Follow-up for the other nine** (`witnesses.py`, lemma L-006). The zeros in
+the table are not an accident of n = 4: for every even n, parity, AND and the
+inner-product function attain the *maximum possible* value of each of the nine
+invariants while having complexity exactly n − 1. Checked for even n ≤ 12.
+
+**Does not show.** That no useful invariant exists; only that these ten, used
+as one-sided thresholds, are not it (L-005, L-006). Two-sided conditions and
+combinations are untouched.
+
+---
+
+## E5 — Ranking and unranking under constraints
+
+**Question.** Piṅgala's naṣṭa and uddiṣṭa index the unconstrained list of
+binary patterns directly. What happens to direct indexing when the patterns
+must satisfy a CNF?
+
+**Method.** `experiments/E5_rank_unrank/rank_unrank.py`. Part 1 implements
+prastāra, naṣṭa, uddiṣṭa and saṅkhyā as described in secondary literature and
+cross-checks them. Part 2 tests the three reductions of lemma L-001 against
+brute force on random CNFs.
+
+**Result.** Part 1: mutually consistent for n ≤ 10; the saṅkhyā rule computes
+2ⁿ with at most 2·log₂n + 2 operations for n < 200. Part 2: all reductions
+agree with brute force on 1,080 formulas (n ≤ 9); at most n + 1 oracle calls
+for unrank-from-count and count-from-unrank, exactly one for count-from-rank.
+
+**Reading.** Indexing the solution list is equivalent to counting solutions
+(#SAT), a demand not known to follow even from P = NP.
+
+**Does not show.** Anything about whether #SAT is hard. The proof of the
+equivalence is L-001; the experiment only guards against slips in it.
+Reduction (d) of L-001 is not exercised by the script.
+
+---
+
+## E6 — Size of the refutations of "f has a circuit with r gates" (follow-up, RQ-08)
+
+**Question.** How large are the clausal proofs that certify the E2 lower
+bounds, as a function of the gate budget r and of the function?
+
+**Method.** `experiments/E2_exact_circuits/proof_sizes.py`: for every class
+and every r < C(f), count the lemmas in the proof CaDiCaL emits for the
+symmetry-broken instance.
+
+**Result** (n = 4; all 879 refutations):
+
+| r | variables | clauses | median lemmas | max lemmas |
+|---|---|---|---|---|
+| 1 | 24 | 196 | 22 | 22 |
+| 2 | 52 | 635 | 50–51 | 57 |
+| 3 | 85 | 1,481 | 169–179 | 245 |
+| 4 | 124 | 2,914 | 1,698–1,728 | 2,337 |
+| 5 | 170 | 5,147 | 12,951–13,337 | 19,488 |
+| 6 | 224 | 8,432 | 121,448 | 152,036 |
+
+Two observations:
+
+1. From r = 3 on, the proof found grows by a factor of roughly 8 to 10 per
+   additional gate, while the instance itself grows only polynomially.
+2. At fixed r the median proof size is nearly the same whether the function's
+   true complexity is r + 1 or r + 5 (the ranges in the table are the spread
+   of medians across those groups). Refuting "r gates suffice" costs about the
+   same for every function that needs more.
+
+**Reading.** Observation 2 is the small-scale face of a known theme in proof
+complexity — that weak proof systems cannot prove circuit lower bounds
+efficiently for *any* function (recalled from the literature on
+proof-complexity generators; not verified, not cited). It is also why this
+route to lower bounds by brute-force certification cannot scale.
+
+**Does not show.** Lower bounds on proof size: these are sizes of proofs one
+solver happened to find, hence *upper* bounds on the shortest RUP refutation.
+Six data points do not establish a growth law.
+
+---
+
+## E7 — Does negation help monotone functions? (follow-up, RQ-17)
+
+**Question.** For a monotone f, compare C_mon(f), the minimum number of
+fan-in-2 AND/OR gates on uncomplemented inputs, with C(f) over the full basis.
+What is the smallest monotone function for which C(f) < C_mon(f)?
+
+**Method.** `experiments/E2_exact_circuits/monotone.py` (n = 4) and
+`monotone5.py` (n = 5). The E2 encoder gained a `basis` option that forbids
+every operation outside a given list. L-004 carries over to the monotone
+basis: its deletion and reordering arguments never introduce an operation
+other than by composing with the identity, so a minimum AND/OR chain can be
+taken used and ordered (AND and OR are normal and non-degenerate, and a
+strictness violation such as AND(a, a) = a is a removable gate).
+
+**Result, n = 4.** All 166 non-constant monotone functions have
+**C_mon = C**: no gap at all. Every monotone lower bound was certified
+(RUP proofs replayed by `rupcheck`); the C values come from E2 (certified).
+Distribution of C_mon: 0:4, 1:12, 2:32, 3:52, 4:16, 5:44, 6:4, 7:2. The two
+functions needing 7 gates are the thresholds "at least 2 of 4" and "at least 3
+of 4" (one NPN class).
+
+**Result, n = 5:** N5_STATUS
+
+**Does not show.** Anything about asymptotic gaps, which are known to be
+exponential for some explicit monotone functions [Tardos88, R]. The question
+is only where the first gap appears.
+
+---
+
+## Formal verification (not one of the five, run alongside)
+
+`formal/Ananta.v` compiles under Coq 8.18 and `Print Assumptions` reports
+"Closed under the global context" for: resolution soundness; soundness of a
+resolution-refutation checker; correctness of exhaustive-search SAT; and the
+chain-normalization lemma L-003 that the E2 encoding depends on.
+
+## Reproducing
+
+```bash
+pip install -r requirements.txt            # python-sat numpy scipy networkx
+# system: g++, cadical, coq
+cd experiments/E2_exact_circuits
+python3 run_exact.py 4 --out results_n4_ordered.json     # ~20 s on 4 cores
+python3 certify.py results_n4_ordered.json               # ~3 min
+python3 counting_bound.py
+python3 proof_sizes.py results_n4_ordered.json           # ~40 s
+cd ../E4_invariants && python3 invariants.py ../E2_exact_circuits/results_n4_ordered.json
+python3 mod3_sparsity.py 14 && python3 pairs_sparsity.py && python3 witnesses.py 12
+cd ../E5_rank_unrank && python3 rank_unrank.py
+cd ../E3_proof_hardness && python3 proof_hardness.py     # ~10 min
+cd ../E1_phase_transition && python3 phase_transition.py # hours if n = 250 is left in; n <= 200 takes ~15 min
+cd ../../formal && coqc Ananta.v
+```
