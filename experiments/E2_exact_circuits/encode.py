@@ -32,7 +32,10 @@ import itertools
 
 
 class Encoding:
-    def __init__(self, n, r, f, plain=False, ordered=True):
+    def __init__(self, n, r, f, plain=False, ordered=True, basis=None):
+        """basis: None for all of B2; otherwise a list of allowed op triples
+        (op(0,1), op(1,0), op(1,1)), each with op(0,0) = 0, e.g. monotone
+        [(0,0,1), (1,1,1)] = {AND, OR}."""
         assert f & 1 == 0, "f must be normal: f(0,...,0) = 0"
         self.n, self.r, self.f = n, r, f
         self.rows = range(1, 1 << n)
@@ -79,6 +82,14 @@ class Encoding:
         out = n + r - 1
         for t in self.rows:
             add([self.x[out, t] if (f >> t) & 1 else -self.x[out, t]])
+
+        if basis is not None:
+            allowed = set(tuple(b) for b in basis)
+            for i in gates:
+                for op in itertools.product((0, 1), repeat=3):
+                    if op not in allowed:  # forbid this op pattern
+                        add([-self.o[i, ab] if bit else self.o[i, ab]
+                             for ab, bit in zip((1, 2, 3), op)])
 
         if not plain:
             for i in gates:

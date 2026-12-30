@@ -1,6 +1,6 @@
 # 7. Computational experiments — designs and results
 
-The five planned experiments (E1–E5) and one follow-up (E6) were run in session 1 (2026-12-30). Each entry states what the
+The five planned experiments (E1–E5) and two follow-ups (E6, E7) were run in session 1 (2026-12-30). Each entry states what the
 experiment **does not** show. Raw logs are next to the code. Seeds are fixed
 in the scripts (20261230).
 
@@ -35,8 +35,14 @@ to 12 per 50 added variables over this range. (The n = 250 run was stopped by
 hand after α = 4.27: each further point cost over ten CPU-minutes and would
 not have changed the picture. `results.json` was rebuilt from `run.log`.)
 
+**Follow-up (RQ-14, `analyze.py`).** Interpolated density at which
+P(sat) = ½: 4.307 (n = 50), 4.303 (100), 4.283 (150), 4.271 (200), 4.263
+(250; that row stops at α = 4.27). The drift downward toward ≈ 4.27 is
+consistent with the predicted threshold, but each value has a two-standard-
+error range about ±0.04, so the trend is suggestive, not established.
+
 **Does not show.** Anything about worst-case complexity. It is one solver on
-one distribution at small n; no fit or error bars were computed (RQ-14). With
+one distribution at small n. With
 200 samples, a proportion near 0.5 has a standard error of about 0.035.
 
 ---
@@ -241,6 +247,35 @@ route to lower bounds by brute-force certification cannot scale.
 **Does not show.** Lower bounds on proof size: these are sizes of proofs one
 solver happened to find, hence *upper* bounds on the shortest RUP refutation.
 Six data points do not establish a growth law.
+
+---
+
+## E7 — Does negation help monotone functions? (follow-up, RQ-17)
+
+**Question.** For a monotone f, compare C_mon(f), the minimum number of
+fan-in-2 AND/OR gates on uncomplemented inputs, with C(f) over the full basis.
+What is the smallest monotone function for which C(f) < C_mon(f)?
+
+**Method.** `experiments/E2_exact_circuits/monotone.py` (n = 4) and
+`monotone5.py` (n = 5). The E2 encoder gained a `basis` option that forbids
+every operation outside a given list. L-004 carries over to the monotone
+basis: its deletion and reordering arguments never introduce an operation
+other than by composing with the identity, so a minimum AND/OR chain can be
+taken used and ordered (AND and OR are normal and non-degenerate, and a
+strictness violation such as AND(a, a) = a is a removable gate).
+
+**Result, n = 4.** All 166 non-constant monotone functions have
+**C_mon = C**: no gap at all. Every monotone lower bound was certified
+(RUP proofs replayed by `rupcheck`); the C values come from E2 (certified).
+Distribution of C_mon: 0:4, 1:12, 2:32, 3:52, 4:16, 5:44, 6:4, 7:2. The two
+functions needing 7 gates are the thresholds "at least 2 of 4" and "at least 3
+of 4" (one NPN class).
+
+**Result, n = 5:** N5_STATUS
+
+**Does not show.** Anything about asymptotic gaps, which are known to be
+exponential for some explicit monotone functions [Tardos88, R]. The question
+is only where the first gap appears.
 
 ---
 

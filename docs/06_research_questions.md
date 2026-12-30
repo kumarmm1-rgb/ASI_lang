@@ -49,7 +49,7 @@ none of these is close. Status as of session 1.
 
 | ID | Question | What counts as an answer | Status |
 |---|---|---|---|
-| RQ-14 | In E1, where do the P(sat) curves for different n cross, and how does median CDCL conflict count at the threshold scale with n? | Fit with uncertainty; comparison with finite-size-scaling literature | Data collected for n ≤ 250; fit not done |
+| RQ-14 | In E1, where do the P(sat) curves for different n cross, and how does median CDCL conflict count at the threshold scale with n? | Fit with uncertainty; comparison with finite-size-scaling literature | Crossings computed (`E1/analyze.py`): 4.307 → 4.263 for n = 50 → 250, ±≈0.04 each. Finite-size-scaling comparison with the literature not done |
 | RQ-15 | Which solution-space features of random 3-SAT near threshold are *absent* in random 3-XORSAT? | A table from the literature. Any hardness argument using only shared features is dead | Open; literature |
 | RQ-16 | Which existing formal libraries define P, NP and prove Cook–Levin, so that project lemmas can be stated against them? | A survey and one imported definition compiling locally | Open. Lean is unavailable in this environment; Coq 8.18 works |
 | RQ-21 | At n = 4 and 5, what is the shortest-description property that is useful for s = C_max? | Result of a bounded search over property formulas | Open |
