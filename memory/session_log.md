@@ -77,3 +77,16 @@ people.csail.mit.edu are not reachable from this environment (D-2).
   correctly, RQ-17 vs E7 basis mismatch noted, stale `analysis.log` regenerated.
 * Reviewer evidence: no gap for any monotone 5-variable function with
   C_mon ≤ 7 (exhaustive search, reviewer's code).
+
+**Later the same day.**
+* E7 at n = 5 finished: no monotone 5-variable function found where
+  non-monotone gates help (6,006/7,579 settled, 1,573 undecided).
+* E9: certified C ≥ 8 for [|x| ≡ 0 mod 3], [|x| ≡ 1 mod 3], [|x| = 2] on five
+  variables; explicit circuits of size 10, 9, 9.
+* `rupcheck` gained sound deletion support (F-008); without it the n = 5
+  proofs were impractical to check.
+* Merged into `main`: #1, #2, #3; #4 for these results.
+
+**Next session.** Start from `memory/active_directions.md`. Highest value:
+RQ-23 (needs the owner to allow arxiv.org / eccc.weizmann.ac.il, or PDFs);
+then CA-2 (Williams's method), which is still unstarted.
