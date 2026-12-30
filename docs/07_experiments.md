@@ -394,12 +394,16 @@ Parity is included as a sanity check (C = 4).
 | function | certified lower bound | lemmas replayed | upper bound |
 |---|---|---|---|
 | PARITY₅ (sanity) | 4 = exact | — | 4 |
-| [|x| ≡ 0 mod 3] | **C ≥ 8** | 1,657,642 | ≤ 14 so far (search running) |
-| [|x| ≡ 1 mod 3] | **C ≥ 8** | 1,908,780 | search running |
-| [|x| = 2] | **C ≥ 8** | 1,572,162 | search running |
+| [|x| ≡ 0 mod 3] | **C ≥ 8** | 1,657,642 | **≤ 10** (explicit circuit) |
+| [|x| ≡ 1 mod 3] | **C ≥ 8** | 1,908,780 | **≤ 9** |
+| [|x| = 2] | **C ≥ 8** | 1,572,162 | **≤ 9** |
 
-The query at r = 8 timed out after 15 minutes for each function, so the exact
-values are open. The refutation at r = 7 took 4–7 minutes of solving per
+So C([|x| ≡ 0 mod 3]) ∈ {8, 9, 10}, and C([|x| ≡ 1 mod 3]),
+C([|x| = 2]) ∈ {8, 9}. Lower-bound queries at r = 8 timed out after 15 minutes;
+upper-bound queries (plain encoding, downward from 14, 5-minute limit) found
+circuits down to the sizes shown and then timed out at the next size. The
+upper-bound circuits are stored in `results_symmetric_n5_upper.json` and were
+re-simulated by a second, independent evaluator. The refutation at r = 7 took 4–7 minutes of solving per
 function, and its proofs (≈ 1.5 million lemmas, ≈ 220 MB) made the checker's
 deletion support necessary (F-008).
 

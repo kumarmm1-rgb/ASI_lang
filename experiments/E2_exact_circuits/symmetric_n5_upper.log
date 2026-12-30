@@ -1,1 +1,20 @@
 MOD3_5 = [|x| = 0 mod 3]           circuit with 14 gates found (plain encoding)
+MOD3_5 = [|x| = 0 mod 3]           circuit with 13 gates found (plain encoding)
+MOD3_5 = [|x| = 0 mod 3]           circuit with 12 gates found (plain encoding)
+MOD3_5 = [|x| = 0 mod 3]           circuit with 11 gates found (plain encoding)
+MOD3_5 = [|x| = 0 mod 3]           circuit with 10 gates found (plain encoding)
+MOD3_5 = [|x| = 0 mod 3]           r = 9: timeout
+EXACT2_5 = [|x| = 2]               circuit with 14 gates found (plain encoding)
+EXACT2_5 = [|x| = 2]               circuit with 13 gates found (plain encoding)
+EXACT2_5 = [|x| = 2]               circuit with 12 gates found (plain encoding)
+EXACT2_5 = [|x| = 2]               circuit with 11 gates found (plain encoding)
+EXACT2_5 = [|x| = 2]               circuit with 10 gates found (plain encoding)
+EXACT2_5 = [|x| = 2]               circuit with 9 gates found (plain encoding)
+EXACT2_5 = [|x| = 2]               r = 8: timeout
+MOD3_5 shifted = [|x| = 1 mod 3]   circuit with 14 gates found (plain encoding)
+MOD3_5 shifted = [|x| = 1 mod 3]   circuit with 13 gates found (plain encoding)
+MOD3_5 shifted = [|x| = 1 mod 3]   circuit with 12 gates found (plain encoding)
+MOD3_5 shifted = [|x| = 1 mod 3]   circuit with 11 gates found (plain encoding)
+MOD3_5 shifted = [|x| = 1 mod 3]   circuit with 10 gates found (plain encoding)
+MOD3_5 shifted = [|x| = 1 mod 3]   circuit with 9 gates found (plain encoding)
+MOD3_5 shifted = [|x| = 1 mod 3]   r = 8: timeout
