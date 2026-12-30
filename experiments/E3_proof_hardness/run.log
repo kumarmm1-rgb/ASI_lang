@@ -1,0 +1,33 @@
+Pigeonhole PHP(n+1 -> n): CDCL (MiniSat) conflicts
+ holes     vars    clauses    conflicts   seconds
+     3       12         22            7      0.00  UNSAT
+     4       20         45           29      0.00  UNSAT
+     5       30         81          201      0.00  UNSAT
+     6       42        133         2498      0.01  UNSAT
+     7       56        204        11530      0.04  UNSAT
+     8       72        297        39063      0.16  UNSAT
+     9       90        415       510308      2.94  UNSAT
+    10      110        561     10712415    106.30  UNSAT
+    11      132        738     20000001    283.95  BUDGET
+  least-squares fit (holes >= 5): conflicts ~ 2^(2.95 * holes)
+  polynomial-time decision: 12 pigeons > 11 holes -> unsatisfiable (one comparison)
+
+Tseitin parity formulas on random 3-regular graphs, odd total charge (unsatisfiable)
+ verts   vars  clauses  med conflicts     cdcl sec    gauss sec
+    10     15       40             36        0.000      0.00001
+    14     21       56             75        0.000      0.00001
+    18     27       72            294        0.000      0.00001
+    22     33       88            439        0.001      0.00002
+    26     39      104            773        0.002      0.00003
+    30     45      120           1877        0.005      0.00003
+    34     51      136           5387        0.012      0.00003
+    38     57      152          10138        0.029      0.00003
+    42     63      168          12976        0.060      0.00004
+    46     69      184          41791        0.094      0.00004
+    50     75      200         104558        0.377      0.00005
+    54     81      216         105369        0.278      0.00005
+    58     87      232         438608        1.120      0.00005
+    62     93      248         515181        2.884      0.00005
+    66     99      264         621428        1.947      0.00008
+    70   CDCL exceeded the conflict budget; Gaussian elimination: 0.00006 s
+  least-squares fit (verts >= 18): median conflicts ~ 2^(0.250 * vertices)

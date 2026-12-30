@@ -1,0 +1,21 @@
+n = 4:  s   exact #{C<=s}   bound B(4,s)
+       0             10               10
+       1             70               70
+       2            526             3070
+       3           3000           228070   (>= 2^16: vacuous)
+       4          13624         23853070   (>= 2^16: vacuous)
+       5          37808       3331353070   (>= 2^16: vacuous)
+       6          62816     598681353070   (>= 2^16: vacuous)
+       7          65536   134552431353070   (>= 2^16: vacuous)
+
+ n   counting bound proves max C(f) >=   2^n/n   known exact max
+ 3                                   2       2.7   4 (E2)
+ 4                                   3       4.0   7 (E2; Knuth)
+ 5                                   5       6.4   12 (Knuth, not reproduced here)
+ 6                                   9      10.7   unknown to this project
+ 7                                  15      18.3   unknown to this project
+ 8                                  27      32.0   unknown to this project
+ 9                                  47      56.9   unknown to this project
+10                                  84     102.4   unknown to this project
+11                                 151     186.2   unknown to this project
+12                                 272     341.3   unknown to this project

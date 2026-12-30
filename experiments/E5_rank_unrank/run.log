@@ -1,0 +1,5 @@
+Part 1: prastara / nashta / uddishta mutually consistent for n = 1..10;
+        sankhya(n) = 2^n with <= 2*log2(n)+2 operations for n < 200.
+        Example n = 3: GGG LGG GLG LLG GGL LGL GLL LLL
+Part 2: reductions (a), (b), (c) of L-001 agree with brute force on 1080 random CNFs (n <= 9).
+        max oracle calls: unrank-from-count 10, count-from-unrank 10, count-from-rank 1.

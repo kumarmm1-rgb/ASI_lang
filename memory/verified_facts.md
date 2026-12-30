@@ -1,0 +1,42 @@
+# Verified mathematical facts
+
+Three kinds of entry, never mixed: **machine-checked**, **proved here**
+(prose proof in the repo), **certified computation** (finite statement with an
+independently checked certificate). Published theorems the project merely
+cites are *not* listed here; they live in the bibliography with their status.
+
+## Machine-checked (Coq 8.18, `formal/Ananta.v`, no axioms)
+
+| ID | Statement |
+|---|---|
+| VF-01 | `resolution_sound`: an assignment satisfying two clauses satisfies their resolvent on any pivot |
+| VF-02 | `refutes_sound`: if replaying a list of resolution steps on a CNF yields the empty clause, the CNF is unsatisfiable |
+| VF-03 | `sat_bf_correct`: for a CNF whose variables are below n, exhaustive search over the 2^n assignments returns true iff the CNF is satisfiable; `all_assignments_length`: that list has exactly 2^n elements |
+| VF-04 | `normalize_correct`, `normalize_normal`, `normalize_inputs`: lemma L-003 (chain normalization) |
+
+Scope: these are statements about the definitions in that file. They say
+nothing about running time.
+
+## Proved here (prose; `docs/lemmas.md`)
+
+| ID | Statement | Numeric check |
+|---|---|---|
+| L-001 | RANK, UNRANK and #SAT for CNF are polynomial-time Turing equivalent | E5: (a), (b), (c) on 1080 formulas |
+| L-002 | #{f on n vars : C(f) ≤ s} ≤ B(n, s) | exact at n = 4, s ≤ 1; consistent for s ≥ 2 |
+| L-003 | Normalization of chains | also machine-checked (VF-04) |
+| L-004 | A minimum chain for a normal non-trivial f can be taken strict, normal, non-degenerate, used and ordered; correctness conditions of both SAT encodings | three encodings agree on all 222 classes |
+| L-005 | σ(MOD3_n) ≥ (2^(n+1) − 8)/3; C(MOD3_n) ≤ 7n − 6; hence no large σ-threshold property is useful beyond linear | E4b: all shifts n ≤ 10, sampled n ≤ 14 |
+
+Prose proofs have been through one adversarial agent review (see
+`session_log.md`), not a proof assistant and not a human expert.
+
+## Certified computations
+
+| ID | Statement | Certificate |
+|---|---|---|
+| CC-01 | The numbers of Boolean functions of 4 variables with B₂-circuit complexity 0,…,7 are 10, 60, 456, 2474, 10624, 24184, 25008, 2720; the numbers of NPN classes are 2, 2, 5, 20, 34, 75, 72, 12 | Upper bounds: 222 explicit circuits, re-simulated. Lower bounds: 879 UNSAT instances (symmetry-broken encoding, every r < C) with RUP proofs replayed by `rupcheck` (2,976,577 lemmas); and again with the plain encoding, 218 UNSAT instances at r = C − 1 (6,782,174 lemmas). Relies on L-003, L-004 and the correctness of `encode.py` and `rupcheck.cpp` |
+| CC-02 | Same table for 3 variables: 8, 30, 114, 80, 24 | Three encodings agree; not separately RUP-certified |
+
+CC-01 agrees with the table attributed to Knuth (TAOCP 4A §7.1.2) as
+reproduced in [HSTD17] according to the librarian's search; the book itself
+was not consulted.
