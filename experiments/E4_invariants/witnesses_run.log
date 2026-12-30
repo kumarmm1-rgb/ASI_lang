@@ -1,0 +1,8 @@
+n= 2  parity: ess=2 sens=2 infl=2 bal=2 | AND: deg=2 | IP: nl=1 spars=4 L1=2.0 | gates=1  ok
+n= 4  parity: ess=4 sens=4 infl=4 bal=8 | AND: deg=4 | IP: nl=6 spars=16 L1=4.0 | gates=3  ok
+n= 6  parity: ess=6 sens=6 infl=6 bal=32 | AND: deg=6 | IP: nl=28 spars=64 L1=8.0 | gates=5  ok
+n= 8  parity: ess=8 sens=8 infl=8 bal=128 | AND: deg=8 | IP: nl=120 spars=256 L1=16.0 | gates=7  ok
+n=10  parity: ess=10 sens=10 infl=10 bal=512 | AND: deg=10 | IP: nl=496 spars=1024 L1=32.0 | gates=9  ok
+n=12  parity: ess=12 sens=12 infl=12 bal=2048 | AND: deg=12 | IP: nl=2016 spars=4096 L1=64.0 | gates=11  ok
+true maxima over all 4-variable functions: {'essential_vars': 4, 'max_sensitivity': 4, 'total_influence': np.float64(4.0), 'balance': 8, 'gf2_degree': 4, 'nonlinearity': 6, 'fourier_sparsity': 16, 'fourier_L1': 4.0}
+ALL CHECKS PASSED

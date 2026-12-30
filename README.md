@@ -14,7 +14,7 @@ What the repository does contain after session 1 (2026-12-30):
 * a roadmap written from first principles, with every citation carrying a
   verification status;
 * five reproducible experiments with logs;
-* five lemmas with complete proofs — all elementary, none claimed as new;
+* six lemmas with complete proofs — all elementary, none claimed as new;
 * a small Coq development (no axioms) and an independent proof checker;
 * a persistent research memory, including a self-evaluation that lists the
   weaknesses plainly.
@@ -30,7 +30,8 @@ Read `docs/11_self_evaluation.md` before trusting anything else.
 | Chain normalization lemma used by the SAT encoding | Machine-checked (Coq) | L-003, `formal/Ananta.v` |
 | Resolution soundness; a refutation checker's soundness; exhaustive-search SAT correctness | Machine-checked (Coq) | `formal/Ananta.v` |
 | At n = 4, nine standard invariants certify nothing beyond the trivial bound; ANF sparsity (minimised over negations) is the only predictive one | Observed | E4 |
-| …and that one provably cannot be a "large, useful" property: MOD 3 has dense ANF under every negation and linear-size circuits | Proved (elementary, likely folklore) | L-005, E4b |
+| The nine fail for every even n, not just n = 4: each attains its maximum on a function of complexity n − 1 | Proved (assembles standard facts) | L-006 |
+| …and the tenth provably cannot be a "large, useful" property: MOD 3 has dense ANF under every negation and linear-size circuits | Proved (elementary, likely folklore) | L-005, E4b |
 | CDCL solver effort grows like 2^(2.95·n) on pigeonhole and 2^(0.25·|V|) on Tseitin formulas, which Gaussian elimination decides in microseconds | Observed (illustrates published theorems) | E3 |
 | Random 3-SAT threshold near α ≈ 4.27 with a solver hardness peak | Observed (reproduces known behaviour) | E1 |
 
@@ -49,7 +50,7 @@ docs/
   09_bibliography.md                 ~110 references with verification status
   10_plan_30_days.md                 day-by-day plan
   11_self_evaluation.md              weaknesses of the plan and of this session
-  lemmas.md                          L-001 … L-005 with full proofs
+  lemmas.md                          L-001 … L-006 with full proofs
 memory/                              persistent research memory (start at memory/README.md)
 experiments/                         code, logs, results (E1–E5), shared lib, RUP checker
 formal/Ananta.v                      Coq 8.18 development

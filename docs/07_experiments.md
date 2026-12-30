@@ -1,6 +1,6 @@
-# 7. Five computational experiments — designs and results
+# 7. Computational experiments — designs and results
 
-All five were run in session 1 (2026-12-30). Each entry states what the
+The five planned experiments (E1–E5) and one follow-up (E6) were run in session 1 (2026-12-30). Each entry states what the
 experiment **does not** show. Raw logs are next to the code. Seeds are fixed
 in the scripts (20261230).
 
@@ -31,8 +31,9 @@ point, MiniSat.
 The transition sharpens with n and the curves cross near α ≈ 4.27,
 consistent with the cavity-method prediction ≈ 4.267 [MMZ06]. Median conflicts
 peak near the threshold and, at the threshold, grow by roughly a factor of 6
-to 12 per 50 added variables over this range. (n = 250 rows beyond those shown
-were incomplete when this report was written; see `run.log`.)
+to 12 per 50 added variables over this range. (The n = 250 run was stopped by
+hand after α = 4.27: each further point cost over ten CPU-minutes and would
+not have changed the picture. `results.json` was rebuilt from `run.log`.)
 
 **Does not show.** Anything about worst-case complexity. It is one solver on
 one distribution at small n; no fit or error bars were computed (RQ-14). With
@@ -166,8 +167,14 @@ every input negation up to n = 10 and sampled up to n = 14; a second, simpler
 witness (a product of disjoint XORs, σ = 2^{n/2}, C = n − 1) was checked up to
 n = 12.
 
+**Follow-up for the other nine** (`witnesses.py`, lemma L-006). The zeros in
+the table are not an accident of n = 4: for every even n, parity, AND and the
+inner-product function attain the *maximum possible* value of each of the nine
+invariants while having complexity exactly n − 1. Checked for even n ≤ 12.
+
 **Does not show.** That no useful invariant exists; only that these ten, used
-as thresholds, are not it — nine by observation at n = 4, one by proof for all n.
+as one-sided thresholds, are not it (L-005, L-006). Two-sided conditions and
+combinations are untouched.
 
 ---
 
@@ -196,6 +203,47 @@ Reduction (d) of L-001 is not exercised by the script.
 
 ---
 
+## E6 — Size of the refutations of "f has a circuit with r gates" (follow-up, RQ-08)
+
+**Question.** How large are the clausal proofs that certify the E2 lower
+bounds, as a function of the gate budget r and of the function?
+
+**Method.** `experiments/E2_exact_circuits/proof_sizes.py`: for every class
+and every r < C(f), count the lemmas in the proof CaDiCaL emits for the
+symmetry-broken instance.
+
+**Result** (n = 4; all 879 refutations):
+
+| r | variables | clauses | median lemmas | max lemmas |
+|---|---|---|---|---|
+| 1 | 24 | 196 | 22 | 22 |
+| 2 | 52 | 635 | 50–51 | 57 |
+| 3 | 85 | 1,481 | 169–179 | 245 |
+| 4 | 124 | 2,914 | 1,698–1,728 | 2,337 |
+| 5 | 170 | 5,147 | 12,951–13,337 | 19,488 |
+| 6 | 224 | 8,432 | 121,448 | 152,036 |
+
+Two observations:
+
+1. From r = 3 on, the proof found grows by a factor of roughly 8 to 10 per
+   additional gate, while the instance itself grows only polynomially.
+2. At fixed r the median proof size is nearly the same whether the function's
+   true complexity is r + 1 or r + 5 (the ranges in the table are the spread
+   of medians across those groups). Refuting "r gates suffice" costs about the
+   same for every function that needs more.
+
+**Reading.** Observation 2 is the small-scale face of a known theme in proof
+complexity — that weak proof systems cannot prove circuit lower bounds
+efficiently for *any* function (recalled from the literature on
+proof-complexity generators; not verified, not cited). It is also why this
+route to lower bounds by brute-force certification cannot scale.
+
+**Does not show.** Lower bounds on proof size: these are sizes of proofs one
+solver happened to find, hence *upper* bounds on the shortest RUP refutation.
+Six data points do not establish a growth law.
+
+---
+
 ## Formal verification (not one of the five, run alongside)
 
 `formal/Ananta.v` compiles under Coq 8.18 and `Print Assumptions` reports
@@ -212,10 +260,11 @@ cd experiments/E2_exact_circuits
 python3 run_exact.py 4 --out results_n4_ordered.json     # ~20 s on 4 cores
 python3 certify.py results_n4_ordered.json               # ~3 min
 python3 counting_bound.py
+python3 proof_sizes.py results_n4_ordered.json           # ~40 s
 cd ../E4_invariants && python3 invariants.py ../E2_exact_circuits/results_n4_ordered.json
-python3 mod3_sparsity.py 14 && python3 pairs_sparsity.py
+python3 mod3_sparsity.py 14 && python3 pairs_sparsity.py && python3 witnesses.py 12
 cd ../E5_rank_unrank && python3 rank_unrank.py
 cd ../E3_proof_hardness && python3 proof_hardness.py     # ~10 min
-cd ../E1_phase_transition && python3 phase_transition.py # > 1 hour (n = 250 dominates)
+cd ../E1_phase_transition && python3 phase_transition.py # hours if n = 250 is left in; n <= 200 takes ~15 min
 cd ../../formal && coqc Ananta.v
 ```

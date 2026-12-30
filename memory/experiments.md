@@ -5,10 +5,11 @@ registry: what was run, how, and where the outputs are.
 
 | ID | Title | Command (from the experiment's directory) | Seed | Wall time | Outputs | Status |
 |---|---|---|---|---|---|---|
-| E1 | Random 3-SAT threshold and hardness peak | `python3 phase_transition.py --out results.json` | 20261230 | > 1 h | `run.log`, `results.json` | Complete for n ≤ 200; n = 250 see log |
+| E1 | Random 3-SAT threshold and hardness peak | `python3 phase_transition.py --out results.json` | 20261230 | > 1 h | `run.log`, `results.json` | Complete for n ≤ 200; n = 250 only up to α = 4.27 (stopped by hand) |
 | E2 | Exact circuit complexity, n = 3, 4 | `python3 run_exact.py 4 --out results_n4_ordered.json` (+ `--no-order`, `--plain`) | none (deterministic up to solver) | 20 s / 63 s / 144 s | `results_n4_*.json`, `run_n4_*.log` | Complete |
 | E2c | Certification of E2 lower bounds | `python3 certify.py results_n4_ordered.json`; `… results_n4_plain.json --plain` | — | 2 min 45 s; plain ~45 min | stdout; `certify_plain.log` | Ordered: 222/222 verified. Plain: 222/222 verified |
 | E2b | Counting bound table | `python3 counting_bound.py` | — | < 1 s | `counting_bound.log` | Complete |
+| E6 | Refutation sizes by gate budget (RQ-08) | `python3 proof_sizes.py results_n4_ordered.json` (in E2 dir) | — | 40 s | `proof_sizes.log`, `proof_sizes.json` | Complete |
 | E3 | Resolution-hard families vs polynomial methods | `python3 proof_hardness.py --out results.json` | 20261230 | ~10 min | `run.log`, `results.json` | Complete |
 | E4 | Invariants vs exact complexity | `python3 invariants.py ../E2_exact_circuits/results_n4_ordered.json` | — | 17 s | `run.log`, `results.json` | Complete |
 | E4b | MOD 3 and paired-XOR sparsity checks | `python3 mod3_sparsity.py 14`; `python3 pairs_sparsity.py` | — | < 1 min | `mod3_run.log`, `pairs_run.log` | Complete |
@@ -25,7 +26,6 @@ and a fit, not larger n).
 
 | ID | For | Sketch | Expected cost |
 |---|---|---|---|
-| E6 | RQ-08 | Log proof size per (class, r) in `certify.py`; tabulate by r | minutes |
 | E7 | RQ-17 | Add restricted bases to `encode.py`; exact monotone vs De Morgan complexity, n ≤ 5 | hours |
 | E8 | RQ-09 | Exact minimum resolution refutation size for PHP, n ≤ 5 (SAT encoding of proofs) | hours, uncertain |
 | E9 | RQ-01 | Exact synthesis for MOD3, MAJ, TH2 at n = 5, 6 with time limits | hours |

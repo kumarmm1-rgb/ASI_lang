@@ -8,9 +8,9 @@ literature that any future idea must be tested against; their descriptions are
 Tried (E4): essential variables, GF(2) degree, nonlinearity, Fourier sparsity,
 spectral norm, max sensitivity, total influence, balance, decision-tree depth.
 Result: none certifies even C ≥ 4 at n = 4 by a threshold; rank correlations
-with C between 0.10 and 0.47. Why it fails: each has a maximal-value function
-with trivial complexity (X-004). To revisit: only with an invariant for which
-no L-005-type witness exists.
+with C between 0.10 and 0.47. Why it fails: each attains its maximum on a function
+of complexity n − 1 (L-006; X-004 are the n = 4 instances). To revisit: only
+with two-sided or combined conditions, or an invariant with no such witness.
 
 **F-002. ANF sparsity as a hardness measure.** Looked good at n = 4
 (ρ = 0.715); provably useless as a large property (L-005, X-001). To revisit:

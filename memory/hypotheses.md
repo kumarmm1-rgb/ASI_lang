@@ -76,7 +76,8 @@ Motivation: RQ-03; would be a compact "explanation" of small-n complexity.
 Dependencies: exact tables (E2 for n = 4; n = 5 not computed).
 Evidence: joint vector of ten invariants is tight on 85% at n = 4, but that is
   a lookup over 182 fibres, not a formula.
-Counterexamples: none yet; each single invariant tested is tight on < 6%.
+Counterexamples: none yet; each single invariant tested is tight on < 6%, and
+  L-006 shows no single one-sided threshold can help for any n.
 Status: Unverified (low prior)
 Next action: bounded symbolic search over small formulas in the ten invariants.
 ```

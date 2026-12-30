@@ -2,7 +2,8 @@
 
 Every statement here has a complete proof in this file. None of them is new
 mathematics of any significance: L-001 to L-004 are textbook-level or folklore,
-and L-005 is elementary and very likely folklore too. **None of them bears
+L-005 is elementary and very likely folklore too, and L-006 only assembles
+standard facts. **None of them bears
 directly on whether P = NP.** They are the checked foundation that the
 experiments and later sessions build on.
 
@@ -13,6 +14,7 @@ experiments and later sessions build on.
 | L-003 | Normalization: a chain can be rewritten with operations fixing (0,0) ↦ 0 | below | **Machine-checked in Coq** (`formal/Ananta.v`) |
 | L-004 | Soundness of the symmetry breaking used in the SAT encoding | below | Three encodings agree on all 222 classes (E2) |
 | L-005 | MOD 3 has dense ANF under every negation, yet linear circuits; so "ANF sparsity" is useless as a large property | below | Formula checked for every shift, n ≤ 10 (E4b) |
+| L-006 | Each of nine standard invariants attains its maximum on a function of complexity n − 1; one-sided thresholds on them certify nothing | below | Witnesses checked for even n ≤ 12 (`witnesses.py`) |
 
 Notation. A function is f : {0,1}ⁿ → {0,1}. |x| is Hamming weight. ⊕ is XOR.
 
@@ -306,3 +308,85 @@ definable from the ANF.
 
 **Lesson recorded.** The single best predictor at n = 4 is provably worthless
 asymptotically. Small-n rankings of invariants must never be extrapolated.
+
+---
+
+## L-006 (the nine other invariants: maxima are attained by trivial functions)
+
+Let n ≥ 2 be even and
+
+  PAR_n = x_1 ⊕ … ⊕ x_n,  AND_n = x_1 ∧ … ∧ x_n,  IP_n = x_1x_2 ⊕ x_3x_4 ⊕ … ⊕ x_{n−1}x_n.
+
+Write W_f(a) = Σ_x (−1)^{f(x) ⊕ a·x} for the Walsh transform. The invariants
+are those of experiment E4: number of essential variables; GF(2) degree;
+nonlinearity (2^{n−1} − max_a |W_f(a)|/2); Fourier sparsity (#{a : W_f(a) ≠ 0});
+Fourier L1 norm (Σ_a |W_f(a)|/2ⁿ); maximum sensitivity; total influence
+(average sensitivity); balance (min(|f|, 2ⁿ − |f|)); decision-tree depth.
+
+**(a) Trivial lower bound.** If f depends on all n variables then C(f) ≥ n − 1.
+
+**(b)** C(PAR_n) = C(AND_n) = C(IP_n) = n − 1.
+
+**(c)** PAR_n attains the largest possible value of: essential variables (n),
+maximum sensitivity (n), total influence (n), balance (2^{n−1}),
+decision-tree depth (n). AND_n attains the largest possible GF(2) degree (n).
+IP_n attains the largest possible nonlinearity (2^{n−1} − 2^{n/2−1}), Fourier
+sparsity (2ⁿ) and Fourier L1 norm (2^{n/2}).
+
+**(d)** The constant 0 attains the smallest possible value of all nine.
+
+**Corollary.** For each of the nine invariants μ and every θ: if
+{f : μ(f) ≥ θ} is non-empty it contains a function of complexity n − 1, and if
+{f : μ(f) ≤ θ} is non-empty it contains a function of complexity 0. So no
+one-sided threshold on any of them certifies more than the bound (a) that
+holds for every function with n essential variables. (For odd n the same holds
+for the five parity invariants and for degree; the three Fourier-type
+statements are proved here only for even n.)
+
+**Proof of (a).** Take a minimum chain with r gates. Form the undirected
+multigraph on the n inputs and r gates with one edge from each gate to each
+of its two arguments: 2r edges. Each input is read by some gate (otherwise the
+output cannot depend on it), and by L-004 Claim A every gate has a path to the
+last gate; so the graph is connected. A connected graph on n + r vertices has
+at least n + r − 1 edges: 2r ≥ n + r − 1. ∎
+
+**Proof of (b).** All three depend on every variable, so C ≥ n − 1 by (a).
+Upper bounds: n − 1 XOR gates; n − 1 AND gates; n/2 AND gates plus n/2 − 1 XOR
+gates. ∎
+
+**Proof of (c).** *Parity.* Flipping any coordinate flips PAR_n, so the
+sensitivity is n at every input; n is the largest possible value of maximum
+sensitivity and of average sensitivity. Exactly half of all inputs have odd
+weight. A decision tree path that queries fewer than n variables ends in a
+subcube on which PAR_n is not constant, so the depth is n. *AND.* Its ANF is
+the single monomial x_1⋯x_n. *Inner product.* For one pair,
+Σ_{x,y} (−1)^{xy ⊕ ax ⊕ by} equals 2, 2, 2, −2 for (a,b) = 00, 10, 01, 11.
+The Walsh transform of a sum of functions on disjoint variables is the
+product, so |W_{IP_n}(a)| = 2^{n/2} for every a. Hence the Fourier sparsity is
+2ⁿ (the maximum), the L1 norm is 2ⁿ·2^{n/2}/2ⁿ = 2^{n/2}, and the nonlinearity
+is 2^{n−1} − 2^{n/2−1}. These are maximal: by Parseval Σ_a W_f(a)² = 2^{2n} for
+every f, so max_a |W_f(a)| ≥ 2^{n/2} (bounding nonlinearity) and, by
+Cauchy–Schwarz, Σ_a |W_f(a)| ≤ (2ⁿ · 2^{2n})^{1/2} = 2^{3n/2} (bounding the L1
+norm by 2^{n/2}). ∎
+
+**Proof of (d).** The constant 0 has no essential variable, degree 0 (by the
+convention deg 0 = 0 used in E4), W(a) = 2ⁿ·[a = 0] (nonlinearity 0, sparsity
+1, L1 norm 1 — each minimal, since some coefficient is always nonzero and
+Σ|W| ≥ (ΣW²)^{1/2} = 2ⁿ), sensitivity 0, balance 0, depth 0. ∎
+
+**Check.** `experiments/E4_invariants/witnesses.py` computes all the invariant
+values of the three witnesses for even n ≤ 12, simulates the (n − 1)-gate
+circuits, and for n = 4 confirms the maxima by enumeration of all 65,536
+functions. Decision-tree depth of parity is checked by recursion for n ≤ 6.
+
+**Together with L-005.** All ten invariants of E4 are now accounted for: nine
+are dead as one-sided thresholds for every θ (this lemma), and the tenth (σ)
+is dead for every threshold defining a property of density above
+exp(−Ω(2ⁿ)) (L-005). This matches what E4 observed at n = 4 and explains it.
+
+**What L-006 does not show.** Two-sided conditions (θ₁ ≤ μ ≤ θ₂) and
+combinations of invariants are not covered. These facts are standard; the
+lemma is bookkeeping, recorded so the invariants are not tried again.
+
+**Review status.** L-006 was added after the session's adversarial review
+pass started and has not been through it.
