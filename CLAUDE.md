@@ -16,7 +16,20 @@ that a new session continues the work instead of restarting it.
 1. Append a dated entry to `memory/session_log.md`: done, found, changed, next.
 2. Update the affected memory files (`hypotheses`, `verified_facts`,
    `failed_approaches`, `counterexamples`, `experiments`, `literature`).
-3. Commit and push to the working branch.
+3. Commit and push to the working branch, then merge into `main` (below).
+
+## GitHub workflow (standing authorization from the owner, 2026-12-30)
+
+The owner has asked Claude to manage **all** GitHub operations itself —
+commit, push, pull, and merge into `main` — without asking each time.
+
+* Work on the session's working branch; commit in coherent steps.
+* When a block of work is consistent (docs, memory and code agree; scripts
+  run), open a pull request into `main` and merge it with the GitHub API.
+  Merged so far: #1 (session 1).
+* Never force-push `main`, never rewrite published history, never merge work
+  whose checks or verification scripts fail.
+* After merging, fast-forward the working branch to `main` before continuing.
 
 ## Rules that are not negotiable
 

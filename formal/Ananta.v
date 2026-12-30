@@ -87,9 +87,16 @@ Qed.
     the database and appends the resolvent.  Out-of-range indices are ignored. *)
 Record step := mkStep { s1 : nat; s2 : nat; spivot : lit }.
 
+(** A step is applied only if the pivot occurs positively in the first clause
+    and negatively in the second, so [refutes] accepts exactly genuine
+    resolution refutations (session-1 review: an earlier version did not check
+    the pivot, which was sound but accepted non-resolution steps). *)
 Definition apply_step (db : cnf) (s : step) : cnf :=
   match nth_error db (s1 s), nth_error db (s2 s) with
-  | Some c, Some d => db ++ [resolvent c d (spivot s)]
+  | Some c, Some d =>
+      if existsb (lit_eqb (spivot s)) c && existsb (lit_eqb (neg (spivot s))) d
+      then db ++ [resolvent c d (spivot s)]
+      else db
   | _, _ => db
   end.
 
@@ -113,6 +120,8 @@ Proof.
   intros a db s H; unfold apply_step.
   destruct (nth_error db (s1 s)) as [c |] eqn:E1; [| exact H].
   destruct (nth_error db (s2 s)) as [d |] eqn:E2; [| exact H].
+  destruct (existsb (lit_eqb (spivot s)) c && existsb (lit_eqb (neg (spivot s))) d);
+    [| exact H].
   unfold eval_cnf; rewrite forallb_app; apply andb_true_iff; split; [exact H |].
   simpl; rewrite andb_true_r.
   apply resolution_sound; eapply eval_cnf_nth; eauto.
@@ -307,8 +316,14 @@ Proof.
   apply normalize_correct; unfold zeros; rewrite repeat_length; reflexivity.
 Qed.
 
+(** Non-vacuity check: {x0} and {not x0} are refuted in one step. *)
+Example refutes_example :
+  refutes [[mkLit 0 true]; [mkLit 0 false]] [mkStep 0 1 (mkLit 0 true)] = true.
+Proof. reflexivity. Qed.
+
 Print Assumptions resolution_sound.
 Print Assumptions refutes_sound.
 Print Assumptions sat_bf_correct.
 Print Assumptions normalize_correct.
+Print Assumptions normalize_normal.
 Print Assumptions normalize_inputs.

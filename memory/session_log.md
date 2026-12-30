@@ -33,3 +33,35 @@ to an expert; no paper read in full; CA-2 not started; no primary historical
 source.
 
 **Next.** `memory/active_directions.md` → RQ-23 first.
+
+### Session 1, continued (same day)
+
+**Model change.** The owner switched the session's model partway through.
+
+**Owner instruction.** Claude manages all GitHub operations itself (commit,
+push, pull, merge). Recorded in `CLAUDE.md`. PR #1 merged into `main`.
+
+**Added after the first commit.** L-006 (nine invariants maximised by trivial
+functions), L-007 (ranking within constraint languages), E6 (refutation sizes),
+E7 (monotone vs general circuits: no gap at n = 4; n = 5 running), E1 crossing
+analysis, σ maximum for n ≤ 4.
+
+**Skeptic review outcome** (L-001–L-005, E2 pipeline, checker, Coq):
+* No mathematical error in L-001–L-005; no bug in the E2 encoding. Full n = 4
+  table reproduced by an independent SAT-free search.
+* One real soundness hole: the checker's CNF reader (F-005). Fixed; the
+  reviewer's differential fuzzer, with its header corrected, now reports 0
+  disagreements and 0 unsound acceptances over 23,726 runs. The fuzzer is kept
+  as `experiments/lib/tests/fuzz_rupcheck.py`.
+* Proof gaps repaired: L-001 Corollary 4 (ranking via 1ⁿ for monotone CNF),
+  L-004 Claim B (relabelling in the swap), L-005(iii) (first step; bound now
+  7n − 11, and the check script counts real gates), L-005(v) (large n only).
+* Coq: `refutes` now checks that the pivot occurs; `normalize_normal`'s
+  assumptions are printed; a non-vacuity example was added.
+* About a dozen over-claims corrected in README, docs 01, 04, 05, 06, 07, 08,
+  11 and `encode.py` (listed in the review; each now states its hypotheses).
+* E1: the n = 250 run had completed; my note that it was stopped was wrong
+  (the kill hit the shell wrapper). Docs corrected.
+
+**Blocked.** RQ-23 (2026 preprints): arxiv.org, eccc.weizmann.ac.il and
+people.csail.mit.edu are not reachable from this environment (D-2).

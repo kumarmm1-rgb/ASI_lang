@@ -1,0 +1,5 @@
+mode: symmetry-broken (all r < C)
+class orbits cover all 65536 functions
+classes certified: 222 / 222
+UNSAT instances refuted and checked: 879
+total RUP lemmas replayed: 2976577

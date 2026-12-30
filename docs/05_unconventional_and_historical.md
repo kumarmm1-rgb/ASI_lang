@@ -49,8 +49,8 @@ other for n ≤ 10.
 must satisfy constraints*: there is a polynomial-time algorithm that, given a
 CNF φ and an index k, outputs the k-th satisfying assignment.
 
-**Status: reduced to a known open problem, and shown to demand more than
-P = NP.** By L-001, H-004 is equivalent to #SAT ∈ FP. That implies P = NP and
+**Status: reduced to a known open problem, which implies P = NP and is not
+known to follow from it.** By L-001, H-004 is equivalent to #SAT ∈ FP. That implies P = NP and
 the collapse of the polynomial hierarchy, and is not known to follow from
 P = NP. Ranking is #P-hard even for constraint classes where finding a
 solution is easy.
@@ -61,10 +61,10 @@ closed form (2^{remaining}). Ranking and unranking reduce exactly to knowing
 "how many solutions extend this prefix". Constraints destroy the closed form;
 recovering it *is* the counting problem. Efficient indexing is a property of
 spaces with computable prefix counts. Lemma L-007 sharpens this: among
-constraint languages whose solutions can be *found* in polynomial time, the
-solution list can be *indexed* in polynomial time exactly when the
-constraints are XOR equations (conditional on a recalled counting
-dichotomy) — i.e. when the solution set is again a structured space, an
+constraint languages that contain both constants and whose solutions can be
+*found* in polynomial time, the solution list can be *indexed* in polynomial
+time exactly when the constraints are XOR equations (the "only if" direction
+assumes FP ≠ #P and a recalled counting dichotomy) — i.e. when the solution set is again a structured space, an
 affine subspace, as Piṅgala's {L, G}ⁿ is.
 
 ## 5.2 Mātrā-metres: Virahāṅka, Gopāla, Hemacandra (c. 7th–12th century)
@@ -98,8 +98,12 @@ generation algorithms.
 **Hypothesis.** Constraint problems over permutations (e.g. Hamiltonian cycle)
 admit ranking by a mixed-radix scheme.
 
-**Status: same obstruction as 5.1.** Ranking Hamiltonian cycles
-lexicographically would count them, which is #P-hard *(standard)*. Not pursued.
+**Status: probably the same obstruction as 5.1, not shown.** *Unranking*
+Hamiltonian cycles in lexicographic order would let one count them by binary
+search (as in L-001(b)), and counting Hamiltonian cycles is #P-hard
+*(standard, recalled)*. For *ranking* no reduction is given here: RANK needs a
+known cycle, and the trick of L-001(c) or L-007(3) has not been carried over.
+Not pursued.
 
 ## 5.4 Kuṭṭaka and cakravāla (Āryabhaṭa 499 CE; Brahmagupta; Jayadeva; Bhāskara II)
 

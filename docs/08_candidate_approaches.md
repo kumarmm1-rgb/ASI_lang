@@ -21,7 +21,7 @@ such recognizers would be decisive.
 **What we can actually do.** Every E2 instance is an MCSP instance solved
 exactly with a certificate. This gives ground truth nobody has to trust:
 
-* exact C(f) tables (done for n ≤ 4, certified);
+* exact C(f) tables (n = 4 certified; n = 3 computed, not certified);
 * the proof complexity of the statements "C(f) > r" (RQ-08, RQ-20);
 * systematic elimination of candidate invariants by L-005-type lemmas (RQ-04);
 * search for measures tight on small n (RQ-03), each immediately audited

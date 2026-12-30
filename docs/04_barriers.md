@@ -52,9 +52,9 @@ target function, as diagonalization does) or constructivity. Williams's method
 
 **This project's own contact with the barrier.** Experiment E4 tests ten
 constructive, NPN-invariant measures against exact circuit complexity at
-n = 4. Lemma L-005 then proves, unconditionally, that the one measure that
-looked predictive (negation-minimized ANF sparsity) cannot be both large and
-useful beyond linear size. That is a toy instance of the phenomenon, proved
+n = 4. Lemma L-005 then proves, unconditionally, that no threshold property of the
+one measure that looked predictive (negation-minimized ANF sparsity) can be
+both large and useful beyond linear size, for all sufficiently large n. That is a toy instance of the phenomenon, proved
 directly rather than via pseudorandom functions.
 
 ## 4.3 Algebrization [AW09; IKK09]

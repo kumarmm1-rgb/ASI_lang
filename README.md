@@ -27,13 +27,13 @@ Read `docs/11_self_evaluation.md` before trusting anything else.
 |---|---|---|
 | Exact minimum circuit size of all 65,536 Boolean functions of 4 variables (10, 60, 456, 2474, 10624, 24184, 25008, 2720 functions of size 0…7), reproducing the published table; all 879 lower-bound refutations independently proof-checked | Certified computation | E2, `memory/verified_facts.md` CC-01 |
 | Ranking / unranking of satisfying assignments is equivalent to #SAT | Proved (textbook level) | L-001, E5 |
-| Within constraint languages whose solutions are easy to find, the solution list can be indexed efficiently iff the constraints are XOR equations (2-SAT, Horn: #P-hard) | Proved, one direction conditional on a recalled dichotomy | L-007 |
+| For Boolean constraint languages with both constants and polynomial-time satisfiability, ranking solutions is in polynomial time iff the constraints are XOR equations (2-SAT, Horn: #P-hard) | Proved; the "only if" direction assumes FP ≠ #P and a recalled counting dichotomy | L-007 |
 | Chain normalization lemma used by the SAT encoding | Machine-checked (Coq) | L-003, `formal/Ananta.v` |
-| Resolution soundness; a refutation checker's soundness; exhaustive-search SAT correctness | Machine-checked (Coq) | `formal/Ananta.v` |
+| Resolution soundness; soundness of a resolution-refutation checker *defined in the Coq file* (not the C++ RUP checker); exhaustive-search SAT correctness | Machine-checked (Coq) | `formal/Ananta.v` |
 | At n = 4, nine standard invariants certify nothing beyond the trivial bound; ANF sparsity (minimised over negations) is the only predictive one | Observed | E4 |
 | The nine fail for every even n, not just n = 4: each attains its maximum on a function of complexity n − 1 | Proved (assembles standard facts) | L-006 |
 | …and the tenth provably cannot be a "large, useful" property: MOD 3 has dense ANF under every negation and linear-size circuits | Proved (elementary, likely folklore) | L-005, E4b |
-| CDCL solver effort grows like 2^(2.95·n) on pigeonhole and 2^(0.25·|V|) on Tseitin formulas, which Gaussian elimination decides in microseconds | Observed (illustrates published theorems) | E3 |
+| CDCL solver effort grows exponentially on pigeonhole and Tseitin formulas (least-squares fits over 6–7 sizes: 2^(2.95·n), 2^(0.25·|V|); no error estimates), while Gaussian elimination decides the Tseitin ones in microseconds | Observed (illustrates published theorems) | E3 |
 | Random 3-SAT threshold near α ≈ 4.27 with a solver hardness peak | Observed (reproduces known behaviour) | E1 |
 
 ## Map

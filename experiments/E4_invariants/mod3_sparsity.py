@@ -11,7 +11,8 @@ where N_r(n) = #{subsets of an n-set whose size is = r mod 3}.
 This script checks the formula for EVERY shift a for n <= NMAX by computing
 the ANF by brute force (Moebius transform), checks the resulting lower bound
 (2^(n+1) - 8)/3 on the negation-minimised sparsity, and checks an explicit
-linear-size circuit for f_n by simulation.
+linear-size circuit (7n - 11 gates, n >= 2) for f_n: the gate list is built
+explicitly, its length counted, and it is simulated on all inputs.
 
 A finite check is not a proof; the proof is in docs/lemmas.md.  The check
 exists to catch algebra slips in that proof.
@@ -37,37 +38,50 @@ def n_r(n, r):
     return sum(comb(n, s) for s in range(n + 1) if s % 3 == r)
 
 
-def mod3_circuit_gates(n):
-    """Evaluate an explicit circuit for f_n on all inputs; return (table, #gates).
+def mod3_circuit(n):
+    """Explicit chain for f_n (n >= 2), as a list of gates (j, k, op), op a
+    function of two bits.  Nodes 0..n-1 are the inputs.  Returns the list.
 
-    State (h, l) encodes the running count mod 3 as 2h + l in {0, 1, 2}.
-    Start: after x_0 the state is (0, x_0)  -- no gate.
-    Update with input x:   l' = (NOT h AND NOT l AND x) OR (l AND NOT x)
-                           h' = (l AND x) OR (h AND NOT x)
-    In B2 each of the following is one gate:
-        u = h NOR l ; a = u AND x ; b = l AND NOT x ; l' = a OR b      (4 gates)
-        c = l AND x ; d = h AND NOT x ; h' = c OR d                    (3 gates)
-    Output: NOT h AND NOT l                                            (1 gate)
-    Total 7(n-1) + 1 gates for n >= 2 (not optimised; any O(n) suffices).
+    State (h, l) encodes the running count mod 3 as 2h + l.
+    After x_0: (0, x_0), with h the constant 0 -- not a node, so the first
+    update is special:   l' = l XOR x_1,  h' = l AND x_1           (2 gates)
+    Each later input x:  u = h NOR l ; a = u AND x ; b = l AND NOT x ; l' = a OR b
+                         c = l AND x ; d = h AND NOT x ; h' = c OR d   (7 gates)
+    Output: h NOR l                                                    (1 gate)
+    Total 7n - 11.
     """
-    rows = np.arange(1 << n)
-    x = [((rows >> j) & 1).astype(bool) for j in range(n)]
-    h = np.zeros(1 << n, dtype=bool)
-    l = x[0].copy()
-    gates = 0
-    for j in range(1, n):
-        u = ~(h | l)
-        a = u & x[j]
-        b = l & ~x[j]
-        l2 = a | b
-        c = l & x[j]
-        d = h & ~x[j]
-        h2 = c | d
+    XOR = lambda a, b: a ^ b
+    AND = lambda a, b: a & b
+    OR = lambda a, b: a | b
+    NOR = lambda a, b: 1 - (a | b)
+    ANDNOT = lambda a, b: a & (1 - b)      # a AND NOT b
+    gates = []
+
+    def gate(j, k, op):
+        gates.append((j, k, op))
+        return n + len(gates) - 1
+
+    l = gate(0, 1, XOR)
+    h = gate(0, 1, AND)
+    for x in range(2, n):
+        u = gate(h, l, NOR)
+        a = gate(u, x, AND)
+        b = gate(l, x, ANDNOT)
+        l2 = gate(a, b, OR)
+        c = gate(l, x, AND)
+        d = gate(h, x, ANDNOT)
+        h2 = gate(c, d, OR)
         h, l = h2, l2
-        gates += 7
-    out = ~(h | l)
-    gates += 1
-    return out, gates
+    gate(h, l, NOR)
+    return gates
+
+
+def simulate(n, gates):
+    rows = np.arange(1 << n)
+    vals = [((rows >> j) & 1).astype(np.int64) for j in range(n)]
+    for j, k, op in gates:
+        vals.append(op(vals[j], vals[k]))
+    return vals[-1].astype(bool)
 
 
 def main():
@@ -79,10 +93,11 @@ def main():
         for j in range(n):
             weight += (rows >> j) & 1
         f = (weight % 3 == 0).astype(np.uint8)
-        circ, gates = mod3_circuit_gates(n)
-        if not np.array_equal(circ, f.astype(bool)) or gates != 7 * (n - 1) + 1:
-            ok = False
-            print("circuit check FAILED at n =", n)
+        if n >= 2:
+            gates = mod3_circuit(n)
+            if not np.array_equal(simulate(n, gates), f.astype(bool)) or len(gates) != 7 * n - 11:
+                ok = False
+                print("circuit check FAILED at n =", n)
         best = None
         shifts = range(1 << n) if n <= 10 else [(1 << w) - 1 for w in range(n + 1)]
         for a in shifts:

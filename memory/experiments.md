@@ -5,7 +5,7 @@ registry: what was run, how, and where the outputs are.
 
 | ID | Title | Command (from the experiment's directory) | Seed | Wall time | Outputs | Status |
 |---|---|---|---|---|---|---|
-| E1 | Random 3-SAT threshold and hardness peak | `python3 phase_transition.py --out results.json` | 20261230 | > 1 h | `run.log`, `results.json` | Complete for n ≤ 200; n = 250 only up to α = 4.27 (stopped by hand) |
+| E1 | Random 3-SAT threshold and hardness peak | `python3 phase_transition.py --out results.json` | 20261230 | > 1 h | `run.log`, `results.json` | Complete (70 points) |
 | E2 | Exact circuit complexity, n = 3, 4 | `python3 run_exact.py 4 --out results_n4_ordered.json` (+ `--no-order`, `--plain`) | none (deterministic up to solver) | 20 s / 63 s / 144 s | `results_n4_*.json`, `run_n4_*.log` | Complete |
 | E2c | Certification of E2 lower bounds | `python3 certify.py results_n4_ordered.json`; `… results_n4_plain.json --plain` | — | 2 min 45 s; plain ~45 min | stdout; `certify_plain.log` | Ordered: 222/222 verified. Plain: 222/222 verified |
 | E2b | Counting bound table | `python3 counting_bound.py` | — | < 1 s | `counting_bound.log` | Complete |

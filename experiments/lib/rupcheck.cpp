@@ -1,7 +1,12 @@
 // rupcheck: a small forward RUP (reverse unit propagation) proof checker.
 //
-//   rupcheck formula.cnf proof.drat      exit 0 and print "VERIFIED" iff the
-//                                        proof establishes unsatisfiability
+//   rupcheck formula.cnf proof.drat      exit 0 and print "VERIFIED" only if
+//                                        the proof establishes unsatisfiability
+//
+// Input format: DIMACS CNF (clauses may span lines); proof in textual DRAT
+// with one lemma per line.  Malformed input is rejected with exit code 2.
+// History: session 1 review found that an earlier line-oriented reader could
+// accept a satisfiable multi-line CNF; this reader replaces it.
 //
 // Every lemma in the proof must be a RUP consequence of the clauses seen so
 // far: assuming all its literals false, unit propagation reaches a conflict.
@@ -128,44 +133,77 @@ static bool rup(const vector<int>& lemma) {
   return ok;
 }
 
+// Read a DIMACS CNF as a token stream: clauses may span lines and several
+// clauses may share a line.  Comment lines start with 'c'.  The "p cnf V C"
+// header is required, and the number of clauses read must equal C.
+// Literals must satisfy 1 <= |lit| <= V.
+static bool read_cnf(const char* path, long& nclauses) {
+  ifstream in(path);
+  if (!in) { fprintf(stderr, "cannot open %s\n", path); return false; }
+  string line, body;
+  long hv = -1, hc = -1;
+  while (getline(in, line)) {
+    size_t p = line.find_first_not_of(" \t\r");
+    if (p == string::npos || line[p] == 'c') continue;
+    if (line[p] == 'p') {
+      istringstream is(line.substr(p + 1));
+      string fmt;
+      if (!(is >> fmt >> hv >> hc) || fmt != "cnf" || hv < 0 || hc < 0) {
+        fprintf(stderr, "malformed header\n");
+        return false;
+      }
+      continue;
+    }
+    body += line;
+    body += ' ';
+  }
+  if (hv < 0) { fprintf(stderr, "missing p cnf header\n"); return false; }
+  if (hv > (1 << 28)) { fprintf(stderr, "too many variables\n"); return false; }
+  istringstream is(body);
+  long l;
+  vector<int> c;
+  nclauses = 0;
+  while (is >> l) {
+    if (l == 0) { add_clause(c); c.clear(); ++nclauses; continue; }
+    if (labs(l) > hv) { fprintf(stderr, "literal %ld out of range\n", l); return false; }
+    c.push_back((int)l);
+  }
+  if (!is.eof()) { fprintf(stderr, "non-numeric token in CNF\n"); return false; }
+  if (!c.empty()) { fprintf(stderr, "unterminated final clause\n"); return false; }
+  if (nclauses != hc) {
+    fprintf(stderr, "header declares %ld clauses, file has %ld\n", hc, nclauses);
+    return false;
+  }
+  ensure_var((int)hv);
+  return true;
+}
+
 int main(int argc, char** argv) {
   if (argc != 3) {
     fprintf(stderr, "usage: rupcheck formula.cnf proof.drat\n");
     return 2;
   }
-  ifstream cnf(argv[1]);
-  if (!cnf) { fprintf(stderr, "cannot open %s\n", argv[1]); return 2; }
-  string line;
   long ninput = 0;
-  while (getline(cnf, line)) {
-    if (line.empty() || line[0] == 'c' || line[0] == 'p') continue;
-    istringstream is(line);
-    vector<int> c;
-    int l;
-    bool terminated = false;
-    while (is >> l) {
-      if (l == 0) { terminated = true; break; }
-      c.push_back(l);
-    }
-    if (!terminated) { fprintf(stderr, "malformed clause line\n"); return 2; }
-    add_clause(c);
-    ++ninput;
-  }
+  if (!read_cnf(argv[1], ninput)) return 2;
   ifstream proof(argv[2]);
   if (!proof) { fprintf(stderr, "cannot open %s\n", argv[2]); return 2; }
+  string line;
   long nlemma = 0;
   while (getline(proof, line)) {
     if (line.empty() || line[0] == 'c') continue;
     if (line[0] == 'd') continue;  // deletions ignored (sound for RUP)
+    // Each proof line must hold exactly one lemma terminated by 0.
     istringstream is(line);
     vector<int> c;
-    int l;
+    long l;
     bool terminated = false;
     while (is >> l) {
       if (l == 0) { terminated = true; break; }
-      c.push_back(l);
+      if (labs(l) > (1L << 28)) { fprintf(stderr, "literal out of range in proof\n"); return 2; }
+      c.push_back((int)l);
     }
-    if (!terminated) { fprintf(stderr, "malformed proof line\n"); return 2; }
+    string rest;
+    if (!terminated || (is >> rest)) { fprintf(stderr, "malformed proof line %ld\n", nlemma + 1); return 2; }
     ++nlemma;
     if (!rup(c)) {
       printf("FAILED: lemma %ld is not RUP\n", nlemma);

@@ -14,7 +14,7 @@ Part 2 tests lemma L-001 (docs/lemmas.md): once the patterns must satisfy a
 CNF constraint, unranking and ranking become equivalent to COUNTING satisfying
 assignments (#SAT, #P-complete):
 
-    (a) UNRANK from a counting oracle       (n oracle calls)
+    (a) UNRANK from a counting oracle       (n + 1 oracle calls)
     (b) COUNT  from an UNRANK oracle        (<= n+1 oracle calls)
     (c) COUNT  from a RANK oracle           (1 oracle call, on a modified CNF)
 

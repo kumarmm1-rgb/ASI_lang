@@ -76,7 +76,9 @@ most promising — has nothing. Effort followed tool availability, not promise.
 ## 9. Multi-agent verification was thin
 
 One independent librarian pass (bibliography) and one adversarial review of
-the lemmas and code were run. Reviewers were language-model agents sharing the
+L-001–L-005, the E2 pipeline, the proof checker and the Coq file were run;
+the review found one soundness hole (fixed) and a dozen over-claims and gaps
+(fixed). L-006, L-007 and E6–E7 were added after it and are unreviewed. Reviewers were language-model agents sharing the
 author's blind spots; they are a weaker check than a human expert or a proof
 assistant. The mission's "independent verification of every critical step" is
 not met for anything except the Coq-checked lemmas and the RUP-checked

@@ -45,8 +45,8 @@ P = NP would say that whenever checking is easy, finding is easy.
 Decision and search coincide for SAT: given a decider, fix variables one at a
 time, asking each time whether the restricted formula is still satisfiable
 (**self-reducibility**, n calls) *(standard)*. Addressing the solution list by
-*index* is a different and harder matter — it is equivalent to counting
-*(proved here, L-001)*.
+*index* is a different matter: it is equivalent to counting *(proved here,
+L-001)*, which is not known to follow from P = NP.
 
 ## 1.3 Reductions and completeness
 
@@ -91,7 +91,9 @@ objects of a given size", which is why circuit complexity is the main attack
 route. If NP ⊆ P/poly then PH collapses to its second level [KL80].
 
 **State of knowledge.** Almost every function needs circuits of size about
-2ⁿ/n [Shannon49; *proved here* in counting form, L-002]. For an *explicit*
+2ⁿ/n [Shannon49]. The counting bound proved here (L-002) gives the weaker
+"some function needs more than (½ + o(1))·2ⁿ/n gates" (ratio to 2ⁿ/n: 0.80 at
+n = 12, 0.67 at n = 24, per the session-1 review). For an *explicit*
 function (one in NP), the best peer-reviewed lower bound over the full binary
 basis known to this project is 3.1n − o(n) [LY22]. Unrefereed 2026 preprints
 claiming more are listed, unexamined, in `09_bibliography.md` §M. The gap

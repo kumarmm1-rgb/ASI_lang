@@ -19,6 +19,7 @@ import tempfile
 from multiprocessing import Pool
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lib"))
+from boolfn import var_tt  # noqa: E402
 from encode import Encoding, simulate  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,10 +29,16 @@ ARGS = None
 
 def certify(task):
     n, f, c, circuit, workdir = task
+    full = (1 << (1 << n)) - 1
+    if c == 0:
+        trivial = {0} | {var_tt(n, j) for j in range(n)}
+        if f not in trivial and (f ^ full) not in trivial:
+            return f, False, "claimed C = 0 but f is not trivial", 0
     if c > 0:
         assert simulate(n, [(j, k, tuple(op)) for j, k, op in circuit]) == f
         assert len(circuit) == c
     lemmas = 0
+    refuted = 0
     sizes = range(c - 1, c) if ARGS.plain else range(1, c)
     for r in sizes:
         if r < 1:
@@ -44,14 +51,15 @@ def certify(task):
         res = subprocess.run(["cadical", "-q", "--no-binary", cnf, prf],
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         if res.returncode != 20:
-            return f, False, "solver did not report UNSAT at r=%d (rc=%d)" % (r, res.returncode)
+            return f, False, "solver did not report UNSAT at r=%d (rc=%d)" % (r, res.returncode), refuted
         chk = subprocess.run([CHECKER, cnf, prf], stdout=subprocess.PIPE, text=True)
         if chk.returncode != 0 or "VERIFIED" not in chk.stdout:
-            return f, False, "checker rejected r=%d: %s" % (r, chk.stdout.strip())
+            return f, False, "checker rejected r=%d: %s" % (r, chk.stdout.strip()), refuted
         lemmas += int(chk.stdout.split(",")[1].split()[0])
+        refuted += 1
         os.remove(cnf)
         os.remove(prf)
-    return f, True, lemmas
+    return f, True, lemmas, refuted
 
 
 def main():
@@ -62,6 +70,9 @@ def main():
     ap.add_argument("--workdir", default=None)
     ap.add_argument("--procs", type=int, default=4)
     ARGS = ap.parse_args()
+    # Workers read the module globals ARGS and CHECKER, which requires fork.
+    import multiprocessing
+    multiprocessing.set_start_method("fork", force=True)
     workdir = ARGS.workdir or tempfile.mkdtemp(prefix="e2cert_")
     os.makedirs(workdir, exist_ok=True)
     CHECKER = os.path.join(workdir, "rupcheck")
@@ -69,13 +80,18 @@ def main():
                     os.path.join(HERE, "..", "lib", "rupcheck.cpp")], check=True)
     data = json.load(open(ARGS.results))
     n = data["n"]
+    covered = sum(c["orbit"] for c in data["classes"])
+    if covered != 1 << (1 << n):
+        print("FAILED: class orbits cover %d functions, expected %d" % (covered, 1 << (1 << n)))
+        sys.exit(1)
     tasks = [(n, c["rep"], c["C"], c["circuit"], workdir) for c in data["classes"]]
     with Pool(ARGS.procs) as pool:
         out = pool.map(certify, tasks, chunksize=1)
-    bad = [(f, msg) for f, ok, msg in out if not ok]
-    total = sum(msg for f, ok, msg in out if ok)
-    refuted = sum((1 if ARGS.plain else c["C"] - 1) for c in data["classes"] if c["C"] >= 2)
+    bad = [(f, msg) for f, ok, msg, _ in out if not ok]
+    total = sum(msg for f, ok, msg, _ in out if ok)
+    refuted = sum(k for _, _, _, k in out)
     print("mode:", "plain (r = C-1)" if ARGS.plain else "symmetry-broken (all r < C)")
+    print("class orbits cover all %d functions" % covered)
     print("classes certified: %d / %d" % (len(out) - len(bad), len(out)))
     print("UNSAT instances refuted and checked:", refuted)
     print("total RUP lemmas replayed:", total)
