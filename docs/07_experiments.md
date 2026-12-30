@@ -1,6 +1,6 @@
 # 7. Computational experiments — designs and results
 
-The five planned experiments (E1–E5) and three follow-ups (E6–E8) were run in session 1 (2026-12-30). Each entry states what the
+The five planned experiments (E1–E5) and four follow-ups (E6–E9) were run in session 1 (2026-12-30). Each entry states what the
 experiment **does not** show. Raw logs are next to the code. Seeds are fixed
 in the scripts (20261230).
 
@@ -374,6 +374,37 @@ nothing about it.
 
 **Does not show.** Anything asymptotic; no comparison with Knuth's published
 formula-length table was made (not consulted).
+
+---
+
+## E9 — Certified lower bounds for symmetric 5-variable functions (follow-up, RQ-01)
+
+**Question.** Exact B₂ circuit complexity of MOD3₅ = [|x| ≡ 0 mod 3],
+[|x| ≡ 1 mod 3] and EXACT2₅ = [|x| = 2] on five variables.
+
+**Method.** `experiments/E2_exact_circuits/symmetric5.py`: symmetry-broken
+encoding at r = 4, 5, … (r < 4 is excluded by L-006(a)), CaDiCaL with a
+15-minute limit per query, and every UNSAT proof replayed by `rupcheck`. By
+L-004 Claim B, refuting every r < s proves C(f) ≥ s. Upper bounds:
+`symmetric5_upper.py`, plain encoding, satisfiable at r iff C(f) ≤ r.
+Parity is included as a sanity check (C = 4).
+
+**Result.**
+
+| function | certified lower bound | lemmas replayed | upper bound |
+|---|---|---|---|
+| PARITY₅ (sanity) | 4 = exact | — | 4 |
+| [|x| ≡ 0 mod 3] | **C ≥ 8** | 1,657,642 | ≤ 14 so far (search running) |
+| [|x| ≡ 1 mod 3] | **C ≥ 8** | 1,908,780 | search running |
+| [|x| = 2] | **C ≥ 8** | 1,572,162 | search running |
+
+The query at r = 8 timed out after 15 minutes for each function, so the exact
+values are open. The refutation at r = 7 took 4–7 minutes of solving per
+function, and its proofs (≈ 1.5 million lemmas, ≈ 220 MB) made the checker's
+deletion support necessary (F-008).
+
+**Does not show.** Anything asymptotic. These bounds are tiny compared with
+the 2ⁿ/n regime and say nothing about explicit lower bounds for growing n.
 
 ---
 
