@@ -21,3 +21,11 @@ non-constant monotone functions: 7579; classes under permutation: 208
 0xa8a8a880  Cmon=6  no gap (B2 UNSAT at Cmon-1, solver only)  (0.4s)
 0xa8a8a888  Cmon=4  no gap (Cmon = trivial bound)  (0.0s)
 0xa8a8a8a8  Cmon=2  no gap (Cmon = trivial bound)  (0.0s)
+Exception in thread Thread-460xaaa8a880  Cmon=8  no gap (B2 UNSAT at Cmon-1, solver only)  (159.7s)
+:
+0xaaa8a888  Cmon=6  no gap (B2 UNSAT at Cmon-1, solver only)  (0.5s)
+0xaaa8a8a8  Cmon=4  no gap (Cmon = trivial bound)  (0.0s)
+0xaaa8aaa8  Cmon=3  no gap (Cmon = trivial bound)  (0.0s)
+0xaaaaaaa8  Cmon=4  no gap (Cmon = trivial bound)  (0.0s)
+0xaaaaaaaa  Cmon=0  trivial  (Nones)
+Traceback (most recent call last):
