@@ -24,7 +24,8 @@ certified number, a proved lemma, or a written "this does not work because…".
 
 | Day | Task | Deliverable |
 |---|---|---|
-| 8–9 | RQ-07, RQ-22: write out the "SAT algorithm ⟹ lower bound" theorem with all hypotheses; audit against each barrier | `docs/notes/williams_method.md` with the step that breaks each barrier named |
+| 8–9 | **RQ-25 (re-prioritised after reading the 2026 literature):** line-by-line study of Williams's not-SETH proof; implement the two-party counting scheme on small k-CNFs against brute force | Verification note + experiment E10 |
+| 9b | RQ-07, RQ-22: write out the "SAT algorithm ⟹ lower bound" theorem with all hypotheses; audit against each barrier | `docs/notes/williams_method.md` with the step that breaks each barrier named |
 | 10–11 | Implement one known faster-than-brute-force satisfiability algorithm for a small circuit class; measure | Code + measured savings versus exhaustive search |
 | 12 | Identify the next open class and what improvement is needed | One precise hypothesis (H-0xx) with a kill criterion |
 | 13 | RQ-11: magnification — one theorem stated exactly, with its locality-barrier instance | Note |

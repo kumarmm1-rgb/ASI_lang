@@ -9,13 +9,16 @@ Updated at the end of session 1 (2026-12-30).
 | C. Geometric / algebraic | — | Not started | Go/no-go memo in week 4 |
 | D. Proof complexity | CA-3 | E3; RUP checker (fuzzed, deletion-aware); Coq resolution soundness; E6 proof sizes | RQ-09 (minimum resolution refutations of PHP) |
 | E. Automated discovery | CA-1 | One full loop done: mine → test → refute with proof (E4 → L-005) | Add proof-size logging; formula search for H-006 |
-| F. Efficient algorithms | falsification service | H-004 reduced to #SAT (L-001); ranking dichotomy for tractable languages (L-007); H-005 disproved | RQ-12′ (languages with NP-complete CSP) |
+| F. Efficient algorithms | falsification service; RQ-25 | H-004 reduced to #SAT (L-001); ranking dichotomy for tractable languages (L-007); H-005 disproved. Reported 2026: 2^{o(n)} algorithms for (#)3-SAT, galactic and unrefereed; not polynomial, so P = NP is not advanced | RQ-25 (verify the not-SETH scheme); RQ-12′ |
 | G. New mathematics | — | Nothing proposed. No new definition has earned its place | — |
 
 ## What to do first next session
 
 1. Read `session_log.md`, then this file.
-2. RQ-23 if the network allows it. If the frontier has moved, update
-   `docs/01`, `docs/02`, `docs/03` and the bibliography before anything else.
-3. Otherwise week 2 of `docs/10_plan_30_days.md` (CA-2, Williams's method):
-   days 1, 3–7 of week 1 are done; day 2 is blocked.
+2. RQ-23 is answered in part (`docs/notes/frontier_2026.md`): the frontier
+   has moved a great deal (claimed ETH/SETH refutations, a claimed superlinear
+   lower bound). The docs are updated.
+3. **RQ-25 first**: read Williams's self-contained not-SETH proof line by
+   line, then implement its counting scheme on small k-CNFs and compare with
+   brute-force counts. This is CA-2 and now the highest-value task.
+4. Then RQ-27 (barrier audit of the superlinear proofs).

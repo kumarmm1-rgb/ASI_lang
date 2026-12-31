@@ -21,6 +21,11 @@ What the repository does contain after session 1 (2026-12-30):
 
 Read `docs/11_self_evaluation.md` before trusting anything else.
 
+**The field moved in late 2026.** Unrefereed preprints (several produced by AI
+systems) report refutations of ETH and SETH and the first superlinear circuit
+lower bound for a problem in P. None of these resolves P vs NP. What the project
+has read, and what it has not checked, is in `docs/notes/frontier_2026.md`.
+
 ## Results of session 1 in one screen
 
 | What | Kind | Where |
@@ -55,6 +60,7 @@ docs/
   10_plan_30_days.md                 day-by-day plan
   11_self_evaluation.md              weaknesses of the plan and of this session
   lemmas.md                          L-001 … L-007 with full proofs
+  notes/frontier_2026.md             reading notes on the late-2026 literature
 memory/                              persistent research memory (start at memory/README.md)
 experiments/                         code, logs, results (E1–E5), shared lib, RUP checker
 formal/Ananta.v                      Coq 8.18 development

@@ -189,12 +189,31 @@ text. Claim-level checks are logged in `memory/verified_facts.md`.
 | Stockmeyer83 | L. Stockmeyer, "The complexity of approximate counting", *Proc. 15th ACM STOC* (1983), 118–126 | R |
 | KL80 | R. M. Karp, R. J. Lipton, "Some connections between nonuniform and uniform complexity classes", *Proc. 12th ACM STOC* (1980), 302–309 | R |
 
-## M. Unrefereed 2026 claims reported by the librarian (NOT verified, NOT opened)
+## M. Late-2026 literature (read in part at the end of session 1)
 
-The librarian's searches surfaced citations to 2026 preprints claiming explicit
-general-circuit lower bounds above 3.1n (3.5n − o(n) and 4n − O(log n), both
-attributed to Mishra and Santhanam, the latter as ECCC TR26-260; and a claimed
-"> 4.5n"). None was opened, and the function, basis and correctness of each are
-unconfirmed. Until a session reads them, this project states the frontier as:
-"best peer-reviewed bound known to us: 3.1n − o(n) (LY22); larger bounds are
-claimed in unrefereed 2026 preprints we have not examined."
+Status here: `A` = arXiv abstract page read; `T` = full text downloaded and the
+relevant part read; `C` = cited by sources read, not opened; `O` = outside this
+session's GitHub scope, not opened. Details: `notes/frontier_2026.md`.
+
+| ID | Reference | St. |
+|---|---|---|
+| CDJ26 | M. Carmosino, N. Dang, T. Jackman, "Constructive separations from gate elimination", arXiv 2604.23958 (April 2026) | T |
+| LZ26 | X. Li, Y. Zhong, "Short point lists for CNFs and stronger constant-depth circuit hardness", arXiv 2610.27127 (October 2026) | T |
+| YA26 | T. Yianni, S. Allahyar, "A (17/7 − o(1))n circuit lower bound for binary-encoded 3-SAT", arXiv 2611.30887 (November 2026) | T |
+| MS26 | O. S. Mishra, R. Santhanam, "An explicit 3.5n − o(n) size lower bound against general Boolean circuits", ECCC TR26-260 (October 2026); Revision 1 (3 November 2026) cited as "An explicit 4n − O(log n) size lower bound …" | C (ECCC unreachable) |
+| MSW26 | S. McGuire, S. Schlesinger, R. Williams, "Explicit functions requiring larger than 4.5n size circuits", STOC 2027 submission | C (one source) |
+| OAI26-ETH | OpenAI, "The Exponential Time Hypothesis is false", preprint, October 2026 | O |
+| ANT26 | Claude (Anthropic), "A 2^{o(n)} time algorithm for 3-SAT", preprint, October 2026 | O |
+| OAI26-MM | OpenAI, "The matrix multiplication exponent is nine fourths", preprint, November 2026 (reported to contain the Element Distinctness superlinear lower bound) | O |
+| Wil26-ETH | R. Williams, "Refuting SETH and ETH: my understanding so far", notes, MIT (talk of 29 October 2026) | T |
+| Wil26-SL | R. Williams, "A simpler superlinear circuit lower bound for linear space", manuscript, MIT, 13 December 2026 | T |
+| DL26 | F. Dias, Y. Lima, "Limits and constants of OpenAI's claimed ETH refutation", arXiv 2611.00517 | A |
+| Maj26 | R. Majdoddin, "Lowered crossover points of Anthropic's subexponential 3-SAT algorithm", arXiv 2610.41622 | A |
+| WW26 | M. Wu, M. Wang, "Circuit lower bounds for extended gate bases from subexponential counting", arXiv 2611.02560 | A |
+| Zho26 | H. Zhou, "Asymptotic spectral geometry and the complexity of tensors", arXiv 2611.38525 | A |
+| KPSXZ26 | M. Kundu, F. Panolan, S. Saurabh, J. Xue, M. Zehavi, "After ETH: foundations of subexponential parameterized algorithms", arXiv 2612.03668 | A |
+| OD26 | R. O'Donnell, exposition of the OpenAI ETH preprint (cs.cmu.edu) | C |
+
+The project's frontier statement is now: "best peer-reviewed explicit bound
+known to us: 3.1n − o(n) (LY22); unrefereed late-2026 work reports linear bounds
+up to above 4.5n and a superlinear bound for a problem in P; none checked here."

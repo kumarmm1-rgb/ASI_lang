@@ -9,7 +9,7 @@ none of these is close. Status as of session 1.
 
 | ID | Question | What counts as an answer | Status |
 |---|---|---|---|
-| RQ-23 | Unrefereed 2026 preprints reportedly claim explicit general-circuit lower bounds of 3.5n − o(n), 4n − O(log n) and more. What exactly do they prove, for which function and basis, by what technique, and do they hold up? | A written reading of each paper with the main lemma chain reproduced or a located gap | Open; papers not yet read. **Highest priority**: the frontier this project cites may have moved |
+| RQ-23 | Unrefereed 2026 preprints reportedly claim explicit general-circuit lower bounds of 3.5n − o(n), 4n − O(log n) and more. What exactly do they prove, for which function and basis, by what technique, and do they hold up? | A written reading of each paper with the main lemma chain reproduced or a located gap | **Answered in part** (`notes/frontier_2026.md`): 3.5n and 4n − O(log n) by Mishra–Santhanam (cited consistently, ECCC unreachable), > 4.5n (cited once), and a reported superlinear bound for a problem in P. Also found: claimed refutations of ETH and SETH. No proof checked |
 | RQ-04 | For each standard constructive invariant (Fourier sparsity, spectral norm, degree, sensitivity, block sensitivity, decision-tree depth, nonlinearity), is there an explicit linear-size function whose value is at least that of a typical random function? | For each invariant, a lemma of the L-005 type or a reason none exists | **Answered for nine of the ten E4 invariants as one-sided thresholds** (L-006; the three Fourier ones for even n only). For σ only large thresholds are settled (L-005); high thresholds are RQ-05. Block sensitivity, two-sided and combined conditions open |
 | RQ-08 | How does the size of the shortest clausal refutation of "f has a circuit of size r" grow with r and n? | Table of certified proof sizes from E2 by (n, r); comparison with known resolution lower bounds for circuit-lower-bound formulas | First data (E6): at n = 4 the proofs found grow ×8–10 per gate for r ≥ 3 and barely depend on the function. Comparison with the literature not done; n = 5 not done |
 | RQ-17 | What is the smallest monotone function whose circuit complexity over {AND, OR, NOT} is strictly below its complexity over {AND, OR}? | The function, both exact values, certified | **None at n = 4** (certified, against B₂). **None found at n = 5**: no gap for 6,006 of 7,579 functions (solver), and for all with C_mon ≤ 7 (reviewer's exhaustive search); 1,573 functions with C_mon ≥ 8 undecided (E7) |
@@ -53,6 +53,15 @@ none of these is close. Status as of session 1.
 | RQ-15 | Which solution-space features of random 3-SAT near threshold are *absent* in random 3-XORSAT? | A table from the literature. Any hardness argument using only shared features is dead | Open; literature |
 | RQ-16 | Which existing formal libraries define P, NP and prove Cook–Levin, so that project lemmas can be stated against them? | A survey and one imported definition compiling locally | Open. Lean is unavailable in this environment; Coq 8.18 works |
 | RQ-21 | At n = 4 and 5, what is the shortest-description property that is useful for s = C_max? | Result of a bounded search over property formulas | Open |
+
+## Added at the end of session 1 (after reading the 2026 literature)
+
+| ID | Question | What counts as an answer | Status |
+|---|---|---|---|
+| RQ-25 | Is Williams's self-contained proof that #k-SAT is solvable in 2^{n/2+εn} time correct, and can its core (the lifts of Theorem 3 and the interpolation) be implemented and checked on small instances? | A step-by-step verification note; an implementation that reproduces exact counts on small k-CNFs; any gap found | Open; highest priority |
+| RQ-26 | Which of the project's documents rely on ETH or SETH, and what replaces them? | Audit list with replacements | Partly done (docs 01, 03, 08 updated) |
+| RQ-27 | Do the reported superlinear lower-bound proofs relativize or algebrize, and are they natural? Where exactly do they sit relative to the three barriers? | A barrier audit per proof, in the style of `04_barriers.md` §4.5 | Open |
+| RQ-28 | What do the reported proofs' Lean formalizations actually cover, and is any part re-checkable here? | Inventory of formalized statements (requires access to those repositories) | Blocked: repositories outside this session's GitHub scope |
 
 ## Selection made this session
 

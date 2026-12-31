@@ -41,7 +41,9 @@ versions differ by a few years in several places and are noted where known.
 | 2018 | Murray–Williams: NQP ⊄ ACC⁰. Oliveira–Santhanam: hardness magnification. Hirahara: non-black-box reductions for MCSP | MW18, OS18, Hirahara18 |
 | 2019–20 | Atserias–Müller: automating resolution is NP-hard. Locality barrier for magnification. Liu–Pass: one-way functions ⟺ hardness of time-bounded Kolmogorov complexity | AM20, CHOPRS20, LP20 |
 | 2022 | Li–Yang: 3.1n − o(n). Hirahara: partial MCSP is NP-hard. Ding–Sly–Sun's proof of the k-SAT threshold for large k appears in print | LY22, Hirahara22, DSS22 |
-| 2026 | Unrefereed preprints claim explicit bounds of 3.5n, 4n and above. **Not examined by this project** | `09_bibliography.md` §M |
+| 2026 (Oct) | OpenAI and Claude (Anthropic) preprints claim 2^{o(n)} algorithms for (#)3-SAT, refuting ETH; R. Williams posts a self-contained proof that SETH fails. Analyses find the proved bounds galactic. **Unrefereed; read only in part** | `notes/frontier_2026.md` |
+| 2026 (Oct–Nov) | Mishra–Santhanam: explicit 3.5n − o(n), then 4n − O(log n), general-circuit lower bounds (ECCC TR26-260; cited, not read). McGuire–Schlesinger–Williams: > 4.5n (cited) | `notes/frontier_2026.md` |
+| 2026 (Nov–Dec) | First superlinear circuit lower bound for a problem in P (Element Distinctness), reported as a lemma in an OpenAI preprint; Williams posts a simpler AI-produced proof for a linear-space problem, disclaiming full understanding. **Unrefereed** | `notes/frontier_2026.md` |
 
 ## Patterns worth remembering
 
@@ -49,7 +51,12 @@ versions differ by a few years in several places and are noted where known.
    diagonalization → relativization (1975); combinatorial circuit methods →
    natural proofs (1994); arithmetization → algebrization (2008).
 2. **Lower bounds advance in restricted models** (monotone, bounded depth,
-   resolution) and stall at the general model: 3n in 1984, 3.1n in 2022.
+   resolution) and stalled at the general model — 3n in 1984, 3.1n in 2022 —
+   until the unrefereed late-2026 claims of 4n and of superlinear bounds.
+4. **In late 2026 AI systems became authors of major claimed results**
+   (ETH refutation, superlinear lower bound). Experts who posted them disclaim
+   full understanding of some of the proofs. Verifying such claims, ideally
+   formally, is now itself a research task.
 3. **Claimed proofs fail in recognizable ways**: P = NP claims usually give an
    algorithm that is correct but exponential on some family, or a compact
    formulation that provably cannot exist; P ≠ NP claims usually prove

@@ -9,6 +9,8 @@ Evidence: None that this project counts. (Expert consensus and the failure of
   all known algorithms are recorded as sociology, not evidence.)
 Counterexamples: none.
 Status: Unverified
+Note (2026-12-30): the reported refutations of ETH and SETH do not affect
+  this hypothesis; P ≠ NP is consistent with ETH failing.
 Next action: none directly; pursued through CA-1, CA-2, CA-3.
 ```
 
@@ -21,6 +23,8 @@ Evidence: None.
 Counterexamples: none. (Oracle separations and lower bounds for restricted
   models do not refute it.)
 Status: Unverified
+Note (2026-12-30): reported 2^{o(n)} algorithms for 3-SAT (unrefereed,
+  galactic constants) are not polynomial and are not evidence for P = NP.
 Next action: any proposed algorithm goes through the falsification service
   (pigeonhole, Tseitin, random 3-SAT at threshold) before further work.
 ```

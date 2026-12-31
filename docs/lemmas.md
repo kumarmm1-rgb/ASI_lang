@@ -156,7 +156,9 @@ n = 5 it proves ≥ 5; the truth is 12 (Knuth, not reproduced here).
 **Why it matters.** This is Shannon's 1949 argument: it shows hard functions
 *exist* (indeed almost all functions are hard) without exhibiting one. The
 whole difficulty of circuit lower bounds is to do this for an *explicit*
-function, where the best peer-reviewed bound we know of is 3.1n − o(n).
+function, where the best peer-reviewed bound we know of is 3.1n − o(n)
+(unrefereed late-2026 work reports more, including a superlinear bound for a
+problem in P; `notes/frontier_2026.md`).
 
 ---
 

@@ -95,8 +95,13 @@ route. If NP ⊆ P/poly then PH collapses to its second level [KL80].
 "some function needs more than (½ + o(1))·2ⁿ/n gates" (ratio to 2ⁿ/n: 0.80 at
 n = 12, 0.67 at n = 24, per the session-1 review). For an *explicit*
 function (one in NP), the best peer-reviewed lower bound over the full binary
-basis known to this project is 3.1n − o(n) [LY22]. Unrefereed 2026 preprints
-claiming more are listed, unexamined, in `09_bibliography.md` §M. The gap
+basis known to this project is 3.1n − o(n) [LY22]. Unrefereed late-2026
+work reports 3.5n and 4n − O(log n) (Mishra–Santhanam) and, more strikingly,
+the first **superlinear** bound for a problem in P (Element Distinctness, from
+an OpenAI model), with a simpler AI-produced proof for a linear-space problem
+posted by R. Williams. None of this is verified here; see
+`notes/frontier_2026.md`. Even if all of it holds, the gap between
+"barely superlinear" and "superpolynomial" remains enormous. The gap
 between "linear" and "superpolynomial" is the problem.
 
 ## 1.6 Proof complexity: the other non-uniform view
@@ -141,6 +146,17 @@ the definition of P refers to.
 * **P ≠ NP**: confirms the working assumption of cryptography's necessary
   condition, but by itself does not give one-way functions
   [Impagliazzo95 describes the intermediate "worlds"].
+
+## 1.8a The October 2026 refutations of ETH and SETH (reported, unverified here)
+
+Preprints from OpenAI and from Claude (Anthropic) claim 2^{o(n)}-time
+algorithms for 3-SAT and #3-SAT, refuting the Exponential Time Hypothesis;
+R. Williams has posted a self-contained proof that the Strong ETH fails
+(#k-SAT in 2^{n/2+εn}). The proved bounds are "galactic": independent analyses
+find they beat brute force only for inputs far beyond any physical size.
+**This does not resolve P vs NP**: ETH and SETH were stronger assumptions than
+P ≠ NP, a 2^{o(n)} algorithm may still be superpolynomial, and P ≠ NP is
+consistent with ETH failing. Details and sourcing: `notes/frontier_2026.md`.
 
 ## 1.9 Position of this project
 

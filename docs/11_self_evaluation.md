@@ -32,8 +32,13 @@ The bibliography was verified at the level of *existence and bibliographic
 detail*, by web search snippets, not by opening the papers. Descriptions of
 what the papers prove are from memory. In particular:
 
-* the 2026 preprints claiming bounds above 3.1n were not examined, so the
-  project's statement of the frontier may be stale;
+* the 2026 preprints were examined only at the end of session 1, once the
+  owner allowed the hosts. The frontier had moved far more than expected:
+  besides 3.5n–4.5n linear bounds, there are reported refutations of ETH and
+  SETH and a reported superlinear lower bound. For most of session 1 the
+  repository described a field that no longer existed in that form. The
+  documents are now corrected (`notes/frontier_2026.md`), but only abstracts
+  and a few full texts were read and no proof was checked;
 * the descriptions of the Deolalikar and N. Blum episodes are recalled;
 * the claim that Williams's method escapes algebrization was deliberately not
   asserted, because we could not support it.

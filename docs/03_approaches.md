@@ -9,7 +9,7 @@ barriers" summarizes `04_barriers.md`.
 |---|---|---|---|---|---|
 | A1 | Diagonalization | Simulate and flip all small machines | Time/space hierarchies [HS65] | Blocked by relativization [BGS75] unless combined with non-relativizing ingredients | Low alone; essential as an ingredient |
 | A2 | Combinatorial circuit lower bounds | Restrictions, approximations, gate elimination | AC⁰ [Hastad86], AC⁰[p] [Razborov87, Smolensky87], monotone [Razborov85], 3.1n general [LY22] | Mostly natural [RR97]; gate elimination seems limited to small linear bounds | Low for P/poly |
-| A3 | Algorithms ⟹ lower bounds | A slightly-faster-than-brute-force SAT algorithm for a circuit class yields lower bounds against it | NEXP ⊄ ACC⁰ [Williams14], NQP ⊄ ACC⁰ [MW18] | Designed to evade relativization and natural proofs; reaches only weak classes so far | **High** (only method with recent class separations) |
+| A3 | Algorithms ⟹ lower bounds | A slightly-faster-than-brute-force SAT algorithm for a circuit class yields lower bounds against it | NEXP ⊄ ACC⁰ [Williams14], NQP ⊄ ACC⁰ [MW18] | Designed to evade relativization and natural proofs; reaches only weak classes so far | **High**. Reported 2026: circuit lower bounds derived from the new subexponential counting algorithms (Wu–Wang, arXiv 2611.02560) — the programme working at a new scale |
 | A4 | Meta-complexity | Study the complexity of computing complexity (MCSP, Kolmogorov) | Hirahara18, LP20, Hirahara22; magnification OS18 | Magnification faces the locality barrier [CHOPRS20] | **High** (active, structurally new) |
 | A5 | Proof complexity | Lower bounds for ever stronger proof systems; NP ≠ coNP in the limit [CR79] | Resolution, bounded-depth Frege, cutting planes, polynomial calculus | No barrier theorem of the same kind; Frege lower bounds stuck for decades | **Medium-high**; rich in checkable small cases |
 | A6 | Geometric complexity theory | Separate orbit closures (permanent vs determinant) by representation-theoretic obstructions [MS01] | No occurrence obstructions [BIP19] removed the simplest route | Believed to avoid natural proofs; targets VP ≠ VNP first; very long horizon | Medium, long-term |
@@ -22,7 +22,7 @@ barriers" summarizes `04_barriers.md`.
 
 | # | Approach | Core idea | Why it has failed so far |
 |---|---|---|---|
-| B1 | Direct algorithms for SAT | Smarter search (DPLL, CDCL, local search) | All known ones are exponential in the worst case; CDCL is bounded by resolution, which has exponential lower bounds [Haken85] |
+| B1 | Direct algorithms for SAT | Smarter search (DPLL, CDCL, local search); since Oct 2026 also algebraic counting (reported) | CDCL is bounded by resolution, which has exponential lower bounds [Haken85]. The October 2026 preprints (reported, unrefereed) give 2^{o(n)} algorithms, galactic in their constants; still not polynomial, so no step toward P = NP (`notes/frontier_2026.md`) |
 | B2 | Compact LP/SDP formulations | Express an NP-hard polytope with polynomially many constraints | Provably impossible for TSP and others [Yannakakis91, FMPTW15] |
 | B3 | Algebraic methods | Gröbner bases / Nullstellensatz / sum-of-squares hierarchies | Degree lower bounds on the same hard families (parity, pigeonhole, random CSPs) **(recalled)** |
 | B4 | Structural tractability | Bounded treewidth, Schaefer classes, backdoors | Fixed-parameter results; the parameter is unbounded in the worst case |
