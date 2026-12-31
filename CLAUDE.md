@@ -26,7 +26,7 @@ commit, push, pull, and merge into `main` — without asking each time.
 * Work on the session's working branch; commit in coherent steps.
 * When a block of work is consistent (docs, memory and code agree; scripts
   run), open a pull request into `main` and merge it with the GitHub API.
-  Merged so far: #1 (session 1), #2 (review fixes), #3 (second review, E8), #4 (E7–E9, checker deletions).
+  Merged so far: #1 (session 1), #2 (review fixes), #3 (second review, E8), #4 (E7–E9, checker deletions), #5 (2026 frontier notes).
 * Never force-push `main`, never rewrite published history, never merge work
   whose checks or verification scripts fail.
 * After merging, fast-forward the working branch to `main` before continuing.
