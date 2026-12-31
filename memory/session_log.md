@@ -90,3 +90,21 @@ people.csail.mit.edu are not reachable from this environment (D-2).
 **Next session.** Start from `memory/active_directions.md`. Highest value:
 RQ-23 (needs the owner to allow arxiv.org / eccc.weizmann.ac.il, or PDFs);
 then CA-2 (Williams's method), which is still unstarted.
+
+### Session 1, final part — reading the 2026 literature
+
+* Owner allowed arxiv.org, eccc.weizmann.ac.il and people.csail.mit.edu. A
+  personal environment "ASI_lang" was created with those hosts and a setup
+  script (Python packages, Coq, CaDiCaL). The script is unproven until a fresh
+  session starts on that environment.
+* RQ-23 answered in part (`docs/notes/frontier_2026.md`). Found far more than
+  expected: reported refutations of ETH and SETH (October 2026; OpenAI,
+  Claude/Anthropic; a self-contained not-SETH proof by R. Williams), linear
+  lower bounds of 3.5n–4.5n, and a reported superlinear bound for Element
+  Distinctness. All unrefereed; several AI-produced. None resolves P vs NP.
+* Docs 01, 02, 03, 06, 08, 09, 11, lemmas and README updated. New RQ-25..28.
+* ECCC unreachable (empty reply). OpenAI/Anthropic preprints out of GitHub
+  scope (D-11).
+
+**Next session.** RQ-25: verify and implement Williams's not-SETH counting
+scheme on small instances.

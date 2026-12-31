@@ -62,10 +62,16 @@ status with respect to algebrization to be established in RQ-22 rather than
 asserted.
 
 **Kill criterion.** None for the programme; per target class, abandon when a
-known barrier or a known hardness-of-improvement result (e.g. under SETH
-[IP01]) covers it.
+known barrier or a known hardness-of-improvement result covers it. (SETH
+[IP01] can no longer serve here: it is reported refuted, `notes/frontier_2026.md`.)
 
 **First results.** None yet. This is the main gap of session 1.
+
+**Update (end of session 1).** The reported October 2026 subexponential
+counting algorithms and the lower bounds derived from them (Wu–Wang; Williams's
+superlinear note) are this programme succeeding. CA-2 is now the highest-value
+direction; its first task is to study Williams's self-contained not-SETH proof
+(RQ-25).
 
 ---
 
